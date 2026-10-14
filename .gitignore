@@ -1,0 +1,7 @@
+# Local and generated files
+.DS_Store
+*.zip
+.env
+.env.*
+node_modules/
+.vercel/
