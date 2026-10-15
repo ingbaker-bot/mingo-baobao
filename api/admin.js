@@ -81,6 +81,21 @@ module.exports=async function handler(req,res){
    await writeManifest(doc,sha);return json(res,200,{ok:true,status:item.status})
   }catch(e){return respondError(res,e)}
  }
+ if(action==='saveLineShare'&&req.method==='POST'){
+  const id=req.body?.id,shareText=req.body?.shareText;
+  if(typeof id!=='string'||! /^[a-z0-9-]{1,80}$/.test(id)||typeof shareText!=='string'||shareText.length>6000)return json(res,400,{error:'文章 ID 或 LINE 分享文格式錯誤（最多 6000 字）'});
+  try{
+   const {doc,sha}=await readManifest(),item=doc.items.find(x=>x.id===id);
+   if(!item||item.status==='deleted')return json(res,404,{error:'找不到文章'});
+   if(item.status!=='published')return json(res,409,{error:'文章尚未發布，請先完成審核與發布'});
+   item.lineShareText=shareText.trim();
+   item.lineShareUpdatedAt=new Date().toISOString();
+   item.lineShareUpdatedBy=session.email;
+   // LINE 文案獨立保存，不更動文章正文、發布狀態或 DM 圖片。
+   await writeManifest(doc,sha);
+   return json(res,200,{ok:true,lineShareText:item.lineShareText});
+  }catch(e){return respondError(res,e)}
+ }
  if(action==='save'&&req.method==='POST'){
   const fields=sanitize(req.body);if(!fields)return json(res,400,{error:'資料格式錯誤，請確認標題與網址'});
   const requestId=req.body?.requestId; if(requestId!==undefined&&(typeof requestId!=='string'||! /^[a-zA-Z0-9-]{8,90}$/.test(requestId)))return json(res,400,{error:'請求識別碼格式錯誤'});
