@@ -88,8 +88,11 @@
       "source": "",
       "image": "assets/dm/434c95d144cb48101bdf31c7.png",
       "id": "dm-f41f6a5ac61f988f",
-      "status": "draft",
-      "updatedAt": "2026-10-15"
+      "status": "deleted",
+      "updatedAt": "2026-10-15",
+      "previousStatus": "draft",
+      "deletedAt": "2026-10-15T07:28:25.960Z",
+      "lastActionBy": "ingbaker@gmail.com"
     },
     {
       "title": "V1.5 DM圖片上傳測試",
