@@ -1,4 +1,4 @@
-// 敏哥報報 V1.4 — GitHub OAuth + server-side role-based publishing.
+// 敏哥報報 V1.5 — GitHub OAuth + server-side role-based publishing.
 // All endpoints fail closed until environment variables are configured.
 const crypto = require('node:crypto');
 const REPO = 'ingbaker-bot/mingo-baobao';
@@ -19,7 +19,7 @@ function role(email){const e=email.toLowerCase();const admins=(process.env.ADMIN
 function csrf(req,s){const expected=req.headers['x-csrf-token'];return typeof expected==='string'&&expected===s.csrf&&req.headers.origin===origin()}
 async function github(path,opts={}){const response=await fetch('https://api.github.com/repos/'+REPO+'/contents/'+path+(opts.method?'':'?ref='+BRANCH),{...opts,headers:{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',Authorization:'Bearer '+process.env.GITHUB_REPO_TOKEN,'Content-Type':'application/json',...(opts.headers||{})}});const data=await response.json().catch(()=>({}));if(!response.ok){const err=new Error('GitHub API '+response.status);err.status=response.status;throw err}return data}
 async function readManifest(){const file=await github(PATH);const doc=JSON.parse(Buffer.from(file.content.replace(/\s/g,''),'base64').toString('utf8'));if(!Array.isArray(doc.items))throw Error('Invalid manifest');return {doc,sha:file.sha}}
-async function writeManifest(doc,sha){doc.updatedAt=new Date().toISOString().slice(0,10);await github(PATH,{method:'PUT',body:JSON.stringify({message:'V1.4: update DM content via approved admin workflow',content:Buffer.from(JSON.stringify(doc,null,2)+'\n').toString('base64'),sha,branch:BRANCH})})}
+async function writeManifest(doc,sha){doc.updatedAt=new Date().toISOString().slice(0,10);await github(PATH,{method:'PUT',body:JSON.stringify({message:'V1.5: update DM content via approved admin workflow',content:Buffer.from(JSON.stringify(doc,null,2)+'\n').toString('base64'),sha,branch:BRANCH})})}
 function validText(v,max=3000){return typeof v==='string'&&v.length<=max}
 function sanitize(input){
  if(!input||typeof input!=='object')return null;
@@ -54,7 +54,7 @@ module.exports=async function handler(req,res){
    const verifiedEmails=emails.filter(x=>x.verified).map(x=>x.email.toLowerCase());const matched=verifiedEmails.map(email=>({email,role:role(email)})).filter(x=>x.role).sort((a,b)=>a.role==='admin'?-1:1)[0];
    if(!matched)return json(res,403,{error:'此 GitHub 帳號未列入授權名單'});
    const s={email:matched.email,role:matched.role,csrf:crypto.randomBytes(24).toString('base64url'),exp:Date.now()+8*60*60*1000};setCookie(res,cookieName,signed(Buffer.from(JSON.stringify(s)).toString('base64url')),8*60*60);
-   res.statusCode=302;res.setHeader('Location',origin()+'/dm-admin-v14.html');return res.end()
+   res.statusCode=302;res.setHeader('Location',origin()+'/dm-admin-v15.html');return res.end()
   }catch{return json(res,401,{error:'登入失敗，請重新嘗試'})}
  }
  const session=parseSession(req);
@@ -74,7 +74,7 @@ module.exports=async function handler(req,res){
   const id=req.body?.id,target=req.body?.target;
   if(typeof id!=='string'||!['review','approved','published','draft'].includes(target))return json(res,400,{error:'狀態或文章 ID 錯誤'});
   try{const {doc,sha}=await readManifest(),item=doc.items.find(x=>x.id===id);if(!item)return json(res,404,{error:'文章不存在'});
-   const allowed=session.role==='admin'?{draft:['review'],review:['approved','draft'],approved:['published','draft'],published:['draft']}:{draft:['review'],review:['draft'],approved:[],published:[]};
+   const allowed=session.role==='admin'?{draft:['published','review'],review:['published','draft'],approved:['published','draft'],published:['draft']}:{draft:['review'],review:[],approved:[],published:[]};
    if(!(allowed[item.status]||[]).includes(target))return json(res,403,{error:'目前角色或狀態不允許此操作'});
    item.status=target;item.updatedAt=new Date().toISOString().slice(0,10);item.lastActionBy=session.email;await writeManifest(doc,sha);return json(res,200,{ok:true,status:target})
   }catch(e){return respondError(res,e)}
