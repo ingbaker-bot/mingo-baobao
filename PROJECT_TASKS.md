@@ -147,3 +147,10 @@ Repository: ingbaker-bot/mingo-baobao
 - T11 程式準備中：後台／公開文章／新舊圖片 API 依 VERCEL_ENV 分離正式 main 與 Preview 測試分支；管理／LINE canonical 支援已確認正式主機；工作台絕對連結改同站。
 - 模擬驗證通過：兩環境存檔目標、公開資料排除草稿、canonical；修改檔案語法檢查通過。
 - 待正式環境 PUBLIC_BASE_URL、OAuth App／秘密值及正式界面文案核對後，才準備最終正式發布核准。main 未變動。
+
+## 2026-10-16 05:21 正式網址變數回報完成
+- 敏哥依指引回報 Production 專用 PUBLIC_BASE_URL 設定完成；Preview 原設定應保留。此項為使用者回報，尚未由部署環境讀回驗證。
+- 下一步建立獨立正式 OAuth App，Homepage=https://mingo-baobao.vercel.app，Authorization callback=https://mingo-baobao.vercel.app/api/admin?action=callback。
+- 獨立 App 是分開管理正式與測試設定的選擇，非宣稱 GitHub 僅允許單一 callback；官方現行文件支援多個 callback。
+- 不更動既有測試 OAuth App。Client Secret 僅由敏哥填入 Vercel Production Secret，不貼入聊天、文件或 GitHub。
+- main 及正式發布仍未授權。
