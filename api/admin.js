@@ -54,7 +54,7 @@ module.exports=async function handler(req,res){
    const verifiedEmails=emails.filter(x=>x.verified).map(x=>x.email.toLowerCase());const matched=verifiedEmails.map(email=>({email,role:role(email)})).filter(x=>x.role).sort((a,b)=>a.role==='admin'?-1:1)[0];
    if(!matched)return json(res,403,{error:'此 GitHub 帳號未列入授權名單'});
    const s={email:matched.email,role:matched.role,csrf:crypto.randomBytes(24).toString('base64url'),exp:Date.now()+8*60*60*1000};setCookie(res,cookieName,signed(Buffer.from(JSON.stringify(s)).toString('base64url')),8*60*60);
-   res.statusCode=302;res.setHeader('Location',origin()+'/dm-admin-v15.html');return res.end()
+   res.statusCode=302;res.setHeader('Location',origin()+'/dm-admin-v17.html');return res.end()
   }catch{return json(res,401,{error:'登入失敗，請重新嘗試'})}
  }
  const session=parseSession(req);
