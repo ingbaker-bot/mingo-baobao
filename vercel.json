@@ -17,5 +17,35 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/data/:path*",
+      "destination": "/api/not-found"
+    },
+    {
+      "source": "/drafts/:path*",
+      "destination": "/api/not-found"
+    },
+    {
+      "source": "/docs/:path*",
+      "destination": "/api/not-found"
+    },
+    {
+      "source": "/PROJECT_TASKS.md",
+      "destination": "/api/not-found"
+    },
+    {
+      "source": "/DEPLOY_APPROVAL.md",
+      "destination": "/api/not-found"
+    },
+    {
+      "source": "/",
+      "destination": "/reader-v20.html"
+    },
+    {
+      "source": "/index.html",
+      "destination": "/reader-v20.html"
+    }
   ]
 }
