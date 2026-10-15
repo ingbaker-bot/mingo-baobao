@@ -56,9 +56,8 @@ $('save').onclick=async()=>{
   if($('id').value)body.id=$('id').value;
   showSaveNotice('圖片已處理，正在寫入文章資料…','busy');
   const result=await call('save',body);
-  $('id').value=result.item.id;draftRequestId=result.item.requestId||draftRequestId;
-  $('heading').textContent='編輯：'+result.item.title;
-  showSaveNotice('✓ 儲存成功！「'+result.item.title+'」已寫入測試分支。再次儲存會更新同一篇，不會新增重複草稿。');
+  reset();
+  showSaveNotice('✓ 儲存成功！「'+result.item.title+'」已寫入測試分支。表單已清空，可直接新增下一篇；若要修改原文，請從下方文章清單點選「編輯」。');
   try{await load()}catch(e){msg('文章已儲存，但清單重新載入失敗：'+e.message,true)}
  }catch(e){showSaveNotice('儲存未確認成功：'+e.message+'。請勿連續重試，先按「重新載入文章」確認。','error')}
  finally{saving=false;$('save').disabled=false;$('save').textContent='儲存變更';$('reset').disabled=false}
