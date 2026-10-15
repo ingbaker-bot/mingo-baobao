@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>敏哥報報｜客戶閱讀專區</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f4;color:#173047;font:16px/1.7 -apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif}header{background:#122f45;color:white;padding:24px 16px}header small{color:#f0b78e}h1{margin:4px 0;font-size:27px}main{max-width:750px;margin:auto;padding:18px 14px 60px}.card{background:white;border:1px solid #dfe5e8;border-radius:15px;padding:18px;margin:14px 0}.note{color:#725437;font-size:13px}input,select{width:100%;font:inherit;border:1px solid #bdc9d1;border-radius:10px;padding:12px;margin:6px 0}button{background:#cf6b36;color:white;border:0;border-radius:9px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}.secondary{background:#e6edf1;color:#173047}.tag{color:#a75c30;font-weight:700}img{display:block;width:100%;height:auto;object-fit:contain;border-radius:8px;margin:16px auto}.muted{color:#687785;font-size:14px}.prose{white-space:pre-wrap;overflow-wrap:anywhere}.hidden{display:none}.article{border-top:1px solid #e5e8e9;padding:14px 0}h2{font-size:22px;line-height:1.4}h3{margin:20px 0 6px;font-size:18px}a{color:#b85d29}
+</style></head><body>
+<header><small>敏哥報報｜保險 × 稅務 × 傳承</small><h1>客戶閱讀專區</h1><div>專業知識分享・DM 圖文閱讀</div></header>
+<main><p class="note">目前為測試閱讀環境。僅顯示已發布文章；新增、修改及下架由管理後台處理。</p>
+<section id="listing" class="card"><label for="q">搜尋敏哥報報</label><input id="q" placeholder="輸入文章標題或內容關鍵字"><select id="cat"><option value="">全部分類</option></select><p id="count" class="muted">正在同步最新文章…</p><div id="results"></div></section>
+<section id="detail" class="card hidden"><button class="secondary" id="back">← 返回文章列表</button><div id="body"></div><button class="secondary" id="share">複製文章連結</button></section>
+<footer class="muted">敏哥｜保險 × 稅務 × 傳承</footer></main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),el=(t,s)=>{const n=document.createElement(t);if(s!==undefined)n.textContent=s;return n};
+let items=[];
+function clean(s,h){return String(s||'').replace(new RegExp('^\\s*(?:📌|💡)?\\s*'+h+'\\s*[:：]?\\s*'),'').trim()}
+function section(root,heading,value){if(!value)return;root.append(el('h3',heading));const p=el('p',clean(value,heading));p.className='prose';root.append(p)}
+function show(x){$('listing').classList.add('hidden');$('detail').classList.remove('hidden');const root=$('body');root.replaceChildren();const tag=el('div',x.category||'');tag.className='tag';root.append(tag,el('h2',x.title));const date=el('p','更新日期：'+(x.updatedAt||'未標示'));date.className='muted';root.append(date);
+if(x.image){const im=el('img');im.src='/api/public-image?id='+encodeURIComponent(x.id);im.alt=x.title+' DM 圖片';root.append(im)}
+section(root,'核心摘要',x.summary);section(root,'詳細內容',x.body);section(root,'敏哥觀點',x.viewpoint);section(root,'敏哥提醒',x.reminder);section(root,'資料來源',x.sourceText);
+if(x.source){try{const u=new URL(x.source);if(u.protocol==='https:'){const a=el('a','查看原始來源 ↗');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';root.append(a)}}catch{}}
+history.replaceState(null,'','#'+encodeURIComponent(x.id));window.scrollTo(0,0)}
+function render(){const q=$('q').value.trim().toLowerCase(),cat=$('cat').value;const list=items.filter(x=>(!cat||x.category===cat)&&(!q||[x.title,x.summary,x.body,x.category].join(' ').toLowerCase().includes(q)));$('count').textContent='已發布 '+items.length+' 篇';const root=$('results');root.replaceChildren();if(!list.length){root.append(el('p',items.length?'沒有符合的文章':'目前尚無已發布文章'));return}
+for(const x of list){const card=el('article');card.className='article';const tag=el('div',x.category);tag.className='tag';card.append(tag,el('h2',x.title));if(x.summary)card.append(el('p',x.summary));const b=el('button','閱讀完整內容');b.onclick=()=>show(x);card.append(b);root.append(card)}}
+async function load(){try{const r=await fetch('/api/public-dms',{cache:'no-store'});if(!r.ok)throw Error('同步失敗（'+r.status+'）');const data=await r.json();if(!Array.isArray(data.items))throw Error('文章資料格式錯誤');items=data.items.filter(x=>x.status!=='deleted');const sel=$('cat');for(const c of [...new Set(items.map(x=>x.category).filter(Boolean))].sort()){const opt=el('option',c);opt.value=c;sel.append(opt)}render();const id=decodeURIComponent(location.hash.slice(1));const article=items.find(x=>x.id===id);if(article)show(article)}catch(e){$('count').textContent='文章載入失敗：'+e.message}}
+$('q').oninput=render;$('cat').onchange=render;$('back').onclick=()=>{$('detail').classList.add('hidden');$('listing').classList.remove('hidden');history.replaceState(null,'',location.pathname);window.scrollTo(0,0)};$('share').onclick=()=>{const u=location.href;if(navigator.share)navigator.share({url:u}).catch(()=>{});else navigator.clipboard?.writeText(u).then(()=>alert('文章連結已複製'))};load();
+})();
+</script></body></html>

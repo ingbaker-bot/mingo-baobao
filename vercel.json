@@ -17,5 +17,42 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/data/:path*",
+      "destination": "/api/not-found",
+      "permanent": false
+    },
+    {
+      "source": "/drafts/:path*",
+      "destination": "/api/not-found",
+      "permanent": false
+    },
+    {
+      "source": "/docs/:path*",
+      "destination": "/api/not-found",
+      "permanent": false
+    },
+    {
+      "source": "/PROJECT_TASKS.md",
+      "destination": "/api/not-found",
+      "permanent": false
+    },
+    {
+      "source": "/DEPLOY_APPROVAL.md",
+      "destination": "/api/not-found",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "destination": "/reader-v20.html",
+      "permanent": false
+    },
+    {
+      "source": "/index.html",
+      "destination": "/reader-v20.html",
+      "permanent": false
+    }
   ]
 }
