@@ -12,8 +12,9 @@
       "source": "",
       "image": "assets/dm/18df9953310d55d674756d81.jpg",
       "id": "dm-731d899df7f7f7c7",
-      "status": "draft",
-      "updatedAt": "2026-10-15"
+      "status": "review",
+      "updatedAt": "2026-10-15",
+      "lastActionBy": "ingbaker@gmail.com"
     },
     {
       "title": "V1.4 管理後台儲存測試",
