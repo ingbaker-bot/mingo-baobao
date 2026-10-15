@@ -23,7 +23,7 @@ async function writeManifest(doc,sha){doc.updatedAt=new Date().toISOString().sli
 function validText(v,max=3000){return typeof v==='string'&&v.length<=max}
 function sanitize(input){
  if(!input||typeof input!=='object')return null;
- const fields=['title','category','summary','body','reminder','source'];
+ const fields=['title','category','summary','body','viewpoint','reminder','source','sourceText'];
  if(fields.some(k=>!validText(input[k]||'',k==='body'?12000:3000)))return null;
  const title=(input.title||'').trim();
  if(!title||title.length>160)return null;
@@ -32,7 +32,7 @@ function sanitize(input){
  const image=input.image||'';
  const imagePattern=new RegExp('^assets/dm/[a-f0-9]{24}[.](jpg|png|webp)$');
  if(typeof image!=='string'||(image&&!imagePattern.test(image)))return null;
- return {title,category:(input.category||'未分類').trim(),summary:(input.summary||'').trim(),body:(input.body||'').trim(),reminder:(input.reminder||'').trim(),source,...(image?{image}:{})};
+ return {title,category:(input.category||'未分類').trim(),summary:(input.summary||'').trim(),body:(input.body||'').trim(),viewpoint:(input.viewpoint||'').trim(),reminder:(input.reminder||'').trim(),sourceText:(input.sourceText||'').trim(),source,...(image?{image}:{})};
 }
 function respondError(res,e){return json(res,e.status===409?409:e.status===401?401:500,{error:e.status===409?'資料版本衝突，請重新載入':e.status===401?'未授權':'操作失敗，請稍後重試'})}
 module.exports=async function handler(req,res){
