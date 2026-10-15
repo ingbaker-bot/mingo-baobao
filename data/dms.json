@@ -43,8 +43,11 @@
       "image": "assets/dm/ef94cf0450abb1617673c6d4.png",
       "id": "dm-7c97ee594d923c5d",
       "requestId": "7a172b5d-75ec-4504-a10c-2c5146cd9038",
-      "status": "draft",
-      "updatedAt": "2026-10-15"
+      "status": "deleted",
+      "updatedAt": "2026-10-15",
+      "previousStatus": "draft",
+      "deletedAt": "2026-10-15T07:28:07.565Z",
+      "lastActionBy": "ingbaker@gmail.com"
     },
     {
       "title": "1.5預覽測試",
