@@ -201,3 +201,13 @@ Repository: ingbaker-bot/mingo-baobao
 - 六項 Production 設定均依使用者回報完成，密值及正式登入／寫入權限尚未以正式部署驗證。
 - 下一步等待敏哥明確同意：將測試分支合併至 main，觸發 mingo-baobao.vercel.app 正式部署，驗證客戶閱讀／DM／未登入管理拒絕及正式登入。測試草稿保留草稿，不另行發布內容。
 - 目前未執行合併或正式部署。
+
+## 2026-10-16 06:08 正式發布已授權，部署受額度限制
+- 敏哥明確回覆「同意」，授權合併並正式發布。
+- PR #1 已成功 merge，main 合併版本：6cd81931fcb3838a0f96266871735da57d1c40ac；原 main 基準 840cc645cb2bae37c451ecb1be9234d8ec007138。
+- Vercel commit status=failure，原文：Deployment rate limited — retry in 24 hours. 正式部署未完成，不得標記上線成功。
+- 未登入實測正式 https://mingo-baobao.vercel.app/ 仍回舊頁（非 mingo-avatar 閱讀頁），public-dms 及 admin session 端點均 404，符合新版未部署的狀態。
+- 暫停程式提交與部署重試；不透過換專案／帳號等方式繞過用量限制。
+- 待辦 T12：額度恢復後，在原 Vercel 專案以 main 的已授權合併版本重新執行 Production 部署；再驗證首頁、兩篇文章及各 DM、未登入管理拒絕、登入 callback。遇額度／存取錯誤要如實記錄。
+- T07 狀態更新：合併完成／部署受阻／正式驗收未完成。此紀錄只更新測試分支，避免額外改動已合併的正式程式版本。
+- 後續工作以批次修改及少量部署執行，避免每個進度紀錄都各觸發一次部署。
