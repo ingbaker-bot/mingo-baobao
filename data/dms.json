@@ -13,8 +13,9 @@
       "image": "assets/dm/4575b436f791dd5e170d0625.jpg",
       "id": "dm-c73ed9e618c155cb",
       "requestId": "0e31b9c4-cedc-4535-8920-c0aa6019e6f7",
-      "status": "draft",
-      "updatedAt": "2026-10-15"
+      "status": "published",
+      "updatedAt": "2026-10-15",
+      "lastActionBy": "ingbaker@gmail.com"
     },
     {
       "title": "1.5儲存後清空資料測試",
