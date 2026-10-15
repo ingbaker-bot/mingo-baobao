@@ -14,9 +14,11 @@
       "source": "",
       "id": "dm-5346b06b466e07c1",
       "requestId": "9c922610-54c4-475b-8d3a-5878e3f7ff85",
-      "status": "draft",
+      "status": "deleted",
       "updatedAt": "2026-10-15",
-      "lastActionBy": "ingbaker@gmail.com"
+      "lastActionBy": "ingbaker@gmail.com",
+      "previousStatus": "draft",
+      "deletedAt": "2026-10-15T20:55:26.331Z"
     },
     {
       "title": "勞保只報底薪？加班費、業績獎金也要算！",
