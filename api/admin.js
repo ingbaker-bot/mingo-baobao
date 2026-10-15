@@ -78,6 +78,7 @@ module.exports=async function handler(req,res){
   try{const {doc,sha}=await readManifest(),item=doc.items.find(x=>x.id===id);if(!item)return json(res,404,{error:'文章不存在'});
    const allowed=session.role==='admin'?{draft:['published','review'],review:['published','draft'],approved:['published','draft'],published:['draft']}:{draft:['review'],review:[],approved:[],published:[]};
    if(!(allowed[item.status]||[]).includes(target))return json(res,403,{error:'目前角色或狀態不允許此操作'});
+   if(target==='published'&&(!item.image||typeof item.image!=='string'))return json(res,400,{error:'發布前必須上傳正式 DM 圖片，並完成預覽確認'});
    item.status=target;item.updatedAt=new Date().toISOString().slice(0,10);item.lastActionBy=session.email;await writeManifest(doc,sha);return json(res,200,{ok:true,status:target})
   }catch(e){return respondError(res,e)}
  }
