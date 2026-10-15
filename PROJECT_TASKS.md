@@ -94,3 +94,10 @@ Repository: ingbaker-bot/mingo-baobao
 - main／正式發布仍未授權，不改站內 GitHub 管理登入或角色驗證。
 - Vercel 平台 API 已知回傳 scope 權限不足，且本機沒有可用 CLI；需敏哥至專案 Deployment Protection 設定操作 Vercel Authentication。
 - 狀態：已取得開放授權，尚未確認設定已關閉；待私密瀏覽確認首頁、文章及 DM 圖片可讀取。
+
+## 2026-10-16 04:44 訪客開放驗證
+- 敏哥回報 Vercel Authentication 設定「已儲存」。
+- 未帶登入 cookie 實測 reader-v20.html HTTP 200，內容為真正閱讀頁而非 Vercel 登入頁。
+- /api/public-dms HTTP 200，回傳兩篇文章；其中一篇 DM 圖片 /api/public-image-v18 HTTP 200、image/png、2,510,235 bytes。
+- /api/admin?action=list 未登入 HTTP 401（請先登入），管理操作仍受站內驗證保護。
+- T06 網路端訪客讀取檢查通過；iPhone 私密瀏覽及每篇 DM 實際顯示仍待驗收。測試站開放不代表 main 合併或正式發布。
