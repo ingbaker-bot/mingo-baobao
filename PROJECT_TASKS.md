@@ -88,3 +88,9 @@ Repository: ingbaker-bot/mingo-baobao
 - Vercel 平台登入保護阻擋閱讀頁；與 Toolbar 開關及站內 GitHub 管理登入不同。
 - 尚未解除 Deployment Protection；公開測試部署會影響整個部署的靜態頁面／資源可存取範圍，而非僅閱讀頁。站內管理 API 仍須保留身分及角色驗證。
 - 下一步待敏哥確認：是否開放目前測試站給持有連結者閱讀；若維持測試保護，則對外閱讀留待另行核准正式發布。main 維持不變。
+
+## 2026-10-16 01:21 測試站訪客開放授權
+- 敏哥明確回覆「可以開放」：同意目前測試站可供持有連結者閱讀。
+- main／正式發布仍未授權，不改站內 GitHub 管理登入或角色驗證。
+- Vercel 平台 API 已知回傳 scope 權限不足，且本機沒有可用 CLI；需敏哥至專案 Deployment Protection 設定操作 Vercel Authentication。
+- 狀態：已取得開放授權，尚未確認設定已關閉；待私密瀏覽確認首頁、文章及 DM 圖片可讀取。
