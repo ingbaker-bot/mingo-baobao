@@ -2,5 +2,16 @@
   "schemaVersion": 1,
   "site": "敏哥報報",
   "updatedAt": "2026-10-15",
-  "items": []
+  "items": [
+    {
+      "id": "workflow-test-001",
+      "status": "published",
+      "title": "【功能測試】DM 上架流程驗證",
+      "category": "系統測試",
+      "summary": "這是一筆用來驗證網站發布流程的測試資料，不是保險、稅務或法律文章。",
+      "body": "測試目標：確認內容發布後能出現在 DM 專題庫，並能搜尋、分類與閱讀。",
+      "reminder": "此筆僅供系統測試，請勿當作正式 DM 分享。",
+      "updatedAt": "2026-10-15"
+    }
+  ]
 }
