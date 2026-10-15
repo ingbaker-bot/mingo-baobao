@@ -160,3 +160,8 @@ Repository: ingbaker-bot/mingo-baobao
 - 尚未驗證 callback 全文、正式 Client ID／Client Secret 設定或正式登入；不將建立 App 等同上線完成。
 - 下一步由敏哥自行將正式 App Client ID 填入 Vercel Production 專用 GITHUB_OAUTH_CLIENT_ID（Config），不覆寫 Preview 值。
 - 本紀錄不保存 Client ID 或任何 Secret 值；main 未修改。
+
+## 2026-10-16 05:34 正式 Client ID 回報已儲存
+- 敏哥回報 Production 專用 GITHUB_OAUTH_CLIENT_ID 已儲存；尚未由正式登入驗證。
+- 下一步：在新建「敏哥報報－正式站」OAuth App 產生 Client Secret，直接填入 Vercel Production 專用 GITHUB_OAUTH_CLIENT_SECRET（Secret）。不修改 Preview，值不貼入對話或文件。
+- 正式環境其餘必要變數、正式文案及登入實測仍待完成；不合併 main。
