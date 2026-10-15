@@ -65,9 +65,11 @@ module.exports=async function handler(req,res){
  if(action==='list'&&req.method==='GET'){try{const {doc}=await readManifest();return json(res,200,{items:doc.items})}catch(e){return respondError(res,e)}}
  if(action==='save'&&req.method==='POST'){
   const fields=sanitize(req.body);if(!fields)return json(res,400,{error:'資料格式錯誤，請確認標題與網址'});
+  const requestId=req.body?.requestId; if(requestId!==undefined&&(typeof requestId!=='string'||! /^[a-zA-Z0-9-]{8,90}$/.test(requestId)))return json(res,400,{error:'請求識別碼格式錯誤'});
   const id=req.body?.id; if(id!==undefined&&(!/^([a-z0-9-]{1,80})$/.test(id)))return json(res,400,{error:'文章 ID 格式錯誤'});
-  try{const {doc,sha}=await readManifest();const old=id?doc.items.find(x=>x.id===id):null;if(id&&!old)return json(res,404,{error:'找不到指定文章'});const newId=id||'dm-'+crypto.randomBytes(8).toString('hex');const now=new Date().toISOString().slice(0,10);
-   const updated={...old,...fields,id:newId,status:old?.status==='published'?'review':session.role==='admin'?'draft':'draft',updatedAt:now};if(old){doc.items=doc.items.map(x=>x.id===id?updated:x)}else{doc.items.unshift(updated)}await writeManifest(doc,sha);return json(res,200,{ok:true,item:updated})
+  try{const {doc,sha}=await readManifest();const prior=requestId?doc.items.find(x=>x.requestId===requestId):null;if(prior&&!id)return json(res,200,{ok:true,item:prior,alreadySaved:true});
+   const old=id?doc.items.find(x=>x.id===id):null;if(id&&!old)return json(res,404,{error:'找不到指定文章'});const newId=id||'dm-'+crypto.randomBytes(8).toString('hex');const now=new Date().toISOString().slice(0,10);
+   const updated={...old,...fields,id:newId,...(requestId?{requestId}:{}),status:old?.status==='published'?'review':session.role==='admin'?'draft':'draft',updatedAt:now};if(old){doc.items=doc.items.map(x=>x.id===id?updated:x)}else{doc.items.unshift(updated)}await writeManifest(doc,sha);return json(res,200,{ok:true,item:updated})
   }catch(e){return respondError(res,e)}
  }
  if(action==='transition'&&req.method==='POST'){
