@@ -13,7 +13,7 @@ Repository: ingbaker-bot/mingo-baobao
 | ID | 工作 | 驗證及狀態 |
 |---|---|---|
 | D01 | 建立閱讀頁、雙人管理、LINE 分享及統一工作入口 | 既有功能沿用；使用者回報首頁可開啟 |
-| D02 | Q 版單車人物改為站內 assets/mingo-q-cyclist.png | 檔案存在、reader-v20.html 已引用；人物視覺仍待驗收 |
+| D02 | Q 版單車人物改為站內 assets/mingo-q-cyclist.png | 檔案存在、reader-v20.html 已引用；2026-10-16 敏哥確認 iPhone 顯示驗收通過 |
 | D03 | 工作台、管理及 LINE 分享統一導覽 | 程式檢查、GitHub 回讀及部署成功 |
 | D04 | 工作台管理操作優先；新版客戶首頁統一為 reader-v20.html | 已部署；原有已送出的舊分享網址仍可存在 |
 | D05 | OAuth 成功後從 V1.5 改回 V1.7 雙人管理頁 | 管理員及助理回呼模擬測試通過，已部署；敏哥確認連結正確 |
@@ -22,8 +22,8 @@ Repository: ingbaker-bot/mingo-baobao
 ## 依序待辦
 | 順序 | ID | 工作 | 狀態／驗收條件 |
 |---|---|---|---|
-| 1 | T01 | iPhone 驗收 Q 版人物圖片、大小及位置 | 待驗收：首頁能開啟已確認；人物本身仍需確認，依實際問題調整 |
-| 2 | T02 | 處理 Vercel Toolbar 對閱讀影響 | 待處理：Vercel 連線無專案部署查閱權限；先確認是否為登入者專屬及可用的預覽設定 |
+| 1 | T01 | iPhone 驗收 Q 版人物圖片、大小及位置 | ✅ 已完成：2026-10-16 敏哥回報「1、ok」 |
+| 2 | T02 | 處理 Vercel Toolbar 對閱讀影響 | 受阻：已依官方文件確認 Preview Toolbar 可關閉，嘗試 enablePreviewFeedback=false 被 Vercel 403 拒絕；本機無 CLI。需專案管理者在 Settings → General → Vercel Toolbar 將 Preview 設為 Off，Production 保持原設定；待手機重新載入驗收 |
 | 3 | T03 | 未儲存提醒手機驗收 | 待驗收：編輯文章後切換／清空／登出；LINE 文案修改後離頁；iOS 關閉 App 不能依賴 beforeunload |
 | 4 | T04 | LINE 建議稿避免硬截斷專業條件 | 待開發：完整段落保留，過長提示人工調整，不截斷重要條件；舊存稿不自動覆寫 |
 | 5 | T05 | 敏哥及助理完整操作驗收 | 待驗收：草稿→預覽→送審→發布→客戶閱讀→LINE 分享→下架；不為測試任意改動既有正式測試文章 |
@@ -35,3 +35,8 @@ Repository: ingbaker-bot/mingo-baobao
 - 文章未儲存提醒：b4a266b。
 - LINE 分享離頁提醒：c691d0a。
 - 不加入自動儲存或保存草稿至裝置；提醒不等於內容已儲存。
+
+## 2026-10-16 Toolbar 處理
+- 官方依據：https://vercel.com/docs/vercel-toolbar/managing-toolbar
+- 僅要求關閉 mingo-baobao 的 Preview Toolbar，不更改 Production 或 Deployment Protection。
+- Vercel 讀取／更新均回傳專案 scope 權限不足；未成功變更設定，未宣稱已關閉。
