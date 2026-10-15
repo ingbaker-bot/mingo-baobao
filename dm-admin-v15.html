@@ -15,7 +15,7 @@ function preview(x,fromForm=false){
  const root=$('previewContent');const cat=el('div',x.category||'未分類');cat.className='category';root.append(cat,el('h2',x.title||'尚未填寫標題'));
  const meta=el('p',fromForm?'尚未儲存的編輯預覽':('更新日期：'+(x.updatedAt||'未標示'))+'｜'+(labels[x.status]||x.status||'草稿'));meta.className='muted';root.append(meta);
  const file=fromForm?$('image').files[0]:null;
- const imgSrc=file?(previewObjectUrl=URL.createObjectURL(file)):(x.image?('/'+x.image.replace(/^\\/+/,'')):null);
+ const imgSrc=file?(previewObjectUrl=URL.createObjectURL(file)):(x.image?('/'+x.image):null);
  if(imgSrc){const img=el('img');img.src=imgSrc;img.alt=(x.title||'DM')+'完整圖片';img.onerror=()=>{img.replaceWith(el('div','圖片載入失敗，請檢查圖片路徑。'))};root.append(img)}else{const placeholder=el('div','尚未選擇 DM 圖片');placeholder.className='placeholder';root.append(placeholder)}
  part(root,'核心摘要',x.summary);part(root,'詳細內容',x.body);part(root,'敏哥提醒',x.reminder);
  if(x.source){const section=el('section');section.className='part';section.append(el('h3','資料來源'));try{const u=new URL(x.source);if(u.protocol==='https:'){const a=el('a','開啟原始來源 ↗');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';section.append(a)}else section.append(el('p','來源必須是 https 網址'))}catch{section.append(el('p','來源網址格式待確認'))}root.append(section)}
