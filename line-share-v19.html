@@ -43,11 +43,12 @@ function render(){const root=$('list');root.replaceChildren();if(!items.length){
 function choose(x){selected=x;original=x.lineShareText||'';dirty=false;$('heading').textContent=x.title;$('lineText').value=original||suggest(x);$('editor').classList.remove('hidden');$('articleLink').textContent=link(x);$('articleLink').href=link(x);updateLength();resetNotice();render();$('editor').scrollIntoView({behavior:'smooth',block:'start'})}
 $('lineText').addEventListener('input',()=>{dirty=true;updateLength();resetNotice()});
 $('generate').onclick=()=>{if(dirty&&!confirm('確定覆蓋尚未儲存的 LINE 文字？'))return;$('lineText').value=suggest(selected);dirty=true;updateLength();status('已產生建議稿，請檢查後儲存或複製。')};
+function sharePayload(){const t=$('lineText').value.trim(),url=link(selected);return t.includes(url)?t:t+'\n\n🔗 閱讀完整專題\n'+url}
 async function copy(t){if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(t);return true}catch{}}const area=el('textarea');area.value=t;area.style.position='fixed';area.style.opacity='0';document.body.append(area);area.select();const ok=document.execCommand('copy');area.remove();return ok}
-$('copy').onclick=async()=>{try{if(await copy($('lineText').value))status('LINE 分享文（包含文章網址）已複製，可以貼到 LINE。');else status('複製失敗，請長按文字自行複製。',true)}catch(e){status(e.message,true)}};
+$('copy').onclick=async()=>{try{if(await copy(sharePayload()))status('LINE 分享文（包含文章網址）已複製，可以貼到 LINE。');else status('複製失敗，請長按文字自行複製。',true)}catch(e){status(e.message,true)}};
 $('copyLink').onclick=async()=>{try{if(await copy(link(selected)))status('專屬文章網址已複製。');else status('無法複製網址',true)}catch(e){status(e.message,true)}};
 $('save').onclick=async()=>{if(!selected)return;const t=$('lineText').value;if(t.length>6000)return status('文字超過 6000 字，請先縮短。',true);$('save').disabled=true;try{const r=await call('saveLineShare',{id:selected.id,shareText:t});selected.lineShareText=r.lineShareText;const item=items.find(x=>x.id===selected.id);if(item)item.lineShareText=r.lineShareText;original=t;dirty=false;status('儲存成功！LINE 分享文已獨立保存，不會改動已發布的文章或 DM 圖片。')}catch(e){status('儲存失敗：'+e.message,true)}finally{updateLength()}};
-$('share').onclick=async()=>{const t=$('lineText').value;if(navigator.share){try{await navigator.share({text:t,title:selected.title});return}catch(e){if(e.name==='AbortError')return}}if(await copy(t))status('分享文字已複製，請開啟 LINE 貼上。')};
+$('share').onclick=async()=>{const t=sharePayload();if(navigator.share){try{await navigator.share({text:t,title:selected.title});return}catch(e){if(e.name==='AbortError')return}}if(await copy(t))status('分享文字已複製，請開啟 LINE 貼上。')};
 $('openArticle').onclick=()=>window.open(link(selected),'_blank','noopener');
 $('reload').onclick=()=>{if(dirty&&!confirm('有未儲存文字，確定重新載入？'))return;selected=null;dirty=false;$('editor').classList.add('hidden');load()};
 load();
