@@ -141,3 +141,9 @@ Repository: ingbaker-bot/mingo-baobao
 - 已建立 docs/RELEASE_PLAN.md，列出正式域名、OAuth、PUBLIC_BASE_URL、角色秘密值及內容讀寫 ref 分離；這是待執行計畫，不代表已設定。
 - 下一個必要輸入：Vercel Domains 顯示的正式網域；目前 API 無專案設定權限，不猜測正式網址。
 - 保留 PR #1，未合併；main 不變。
+
+## 2026-10-16 05:08 正式網域與環境分離
+- 敏哥 Domains 截圖確認 mingo-baobao.vercel.app，Valid Configuration。
+- T11 程式準備中：後台／公開文章／新舊圖片 API 依 VERCEL_ENV 分離正式 main 與 Preview 測試分支；管理／LINE canonical 支援已確認正式主機；工作台絕對連結改同站。
+- 模擬驗證通過：兩環境存檔目標、公開資料排除草稿、canonical；修改檔案語法檢查通過。
+- 待正式環境 PUBLIC_BASE_URL、OAuth App／秘密值及正式界面文案核對後，才準備最終正式發布核准。main 未變動。
