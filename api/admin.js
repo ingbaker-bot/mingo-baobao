@@ -2,12 +2,12 @@
 // All endpoints fail closed until environment variables are configured.
 const crypto = require('node:crypto');
 const REPO = 'ingbaker-bot/mingo-baobao';
-const BRANCH = 'mingo-v1-review'; // Never write to main from this endpoint.
+const BRANCH = process.env.VERCEL_ENV==='production'?'main':'mingo-v1-review'; // Preview always stays on the review branch.
 const PATH = 'data/dms.json';
 const cookieName='mingo_v14_session';
 const envNames=['PUBLIC_BASE_URL','GITHUB_OAUTH_CLIENT_ID','GITHUB_OAUTH_CLIENT_SECRET','GITHUB_REPO_TOKEN','SESSION_SECRET','ADMIN_EMAILS']; // EDITOR_EMAILS is optional until an assistant is added.
 const json=(res,code,obj)=>res.status(code).setHeader('Cache-Control','no-store').json(obj);
-function configured(){return envNames.every(k=>!!process.env[k]) && process.env.SESSION_SECRET.length>=32 && /^https:\/\//.test(process.env.PUBLIC_BASE_URL)}
+function configured(){if(process.env.VERCEL_ENV==='production'&&process.env.PUBLIC_BASE_URL!=='https://mingo-baobao.vercel.app')return false;return envNames.every(k=>!!process.env[k]) && process.env.SESSION_SECRET.length>=32 && /^https:\/\//.test(process.env.PUBLIC_BASE_URL)}
 function origin(){return process.env.PUBLIC_BASE_URL.replace(/\/$/,'')}
 function hmac(v){return crypto.createHmac('sha256',process.env.SESSION_SECRET).update(v).digest('base64url')}
 function signed(v){return v+'.'+hmac(v)}
