@@ -154,3 +154,9 @@ Repository: ingbaker-bot/mingo-baobao
 - 獨立 App 是分開管理正式與測試設定的選擇，非宣稱 GitHub 僅允許單一 callback；官方現行文件支援多個 callback。
 - 不更動既有測試 OAuth App。Client Secret 僅由敏哥填入 Vercel Production Secret，不貼入聊天、文件或 GitHub。
 - main 及正式發布仍未授權。
+
+## 2026-10-16 05:29 正式 OAuth App 建立成功
+- 敏哥截圖顯示 Application created successfully，App 名稱「敏哥報報－正式站」，由 ingbaker-bot 擁有。
+- 尚未驗證 callback 全文、正式 Client ID／Client Secret 設定或正式登入；不將建立 App 等同上線完成。
+- 下一步由敏哥自行將正式 App Client ID 填入 Vercel Production 專用 GITHUB_OAUTH_CLIENT_ID（Config），不覆寫 Preview 值。
+- 本紀錄不保存 Client ID 或任何 Secret 值；main 未修改。
