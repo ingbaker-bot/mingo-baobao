@@ -58,8 +58,11 @@
       "source": "",
       "image": "assets/dm/cb5ee79a77160fec24b3f832.png",
       "id": "dm-002a9d3ab12b9bc9",
-      "status": "draft",
-      "updatedAt": "2026-10-15"
+      "status": "deleted",
+      "updatedAt": "2026-10-15",
+      "previousStatus": "draft",
+      "deletedAt": "2026-10-15T07:28:12.007Z",
+      "lastActionBy": "ingbaker@gmail.com"
     },
     {
       "title": "1.5預覽測試",
