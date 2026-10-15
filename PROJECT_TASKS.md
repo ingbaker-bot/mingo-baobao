@@ -193,3 +193,11 @@ Repository: ingbaker-bot/mingo-baobao
 - 敏哥回報 Production 專用 GITHUB_REPO_TOKEN 已儲存；至此六項必要變數均已依回報補齊。未讀取密值，權限／長度／實際生效仍待正式部署後驗證。
 - 已在測試分支準備環境正確的畫面：管理／工作台／LINE 顯示依主機判定的正式站或測試站標籤，發布與儲存提示不再固定聲稱只寫測試分支；客戶閱讀頁使用正式品牌標題。語法及文案檢查通過。
 - 尚待：核對 Vercel Production Branch=main、既有正式部署回復目標、最後版本及單次正式發布同意。所有本輪程式變更仍僅測試分支。
+
+## 2026-10-16 06:06 Production Branch 核對
+- 敏哥截圖確認 Branch Tracking=main；Auto-assign Custom Production Domains=Enabled，設定無需更動。
+- 目前正式 main 基準：840cc645cb2bae37c451ecb1be9234d8ec007138；準備版本 741518b65e8909c1f57236f8d9bce4912d177c23 的測試部署成功。
+- PR #1 尚未合併，GitHub 當下 mergeable=null／unknown；實際合併前須重新確認可合併狀態與最新 head，不能繞過保護規則。
+- 六項 Production 設定均依使用者回報完成，密值及正式登入／寫入權限尚未以正式部署驗證。
+- 下一步等待敏哥明確同意：將測試分支合併至 main，觸發 mingo-baobao.vercel.app 正式部署，驗證客戶閱讀／DM／未登入管理拒絕及正式登入。測試草稿保留草稿，不另行發布內容。
+- 目前未執行合併或正式部署。
