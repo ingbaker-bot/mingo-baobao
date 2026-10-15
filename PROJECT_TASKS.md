@@ -188,3 +188,8 @@ Repository: ingbaker-bot/mingo-baobao
 - 敏哥回報 Production 專用 SESSION_SECRET 已儲存；未接收密值，字元長度／環境獨立性尚待實際服務驗證。
 - 下一步建立正式站專用 fine-grained PAT：owner ingbaker-bot、Only select repositories=mingo-baobao、Contents read/write；Metadata read 為預設。保存至 Vercel Production GITHUB_REPO_TOKEN（Secret），Preview 不動。
 - Token 值不寫入對話／紀錄；正式登入、倉庫寫入及 main 發布仍未執行。
+
+## 2026-10-16 06:00 正式必要變數回報補齊及畫面準備
+- 敏哥回報 Production 專用 GITHUB_REPO_TOKEN 已儲存；至此六項必要變數均已依回報補齊。未讀取密值，權限／長度／實際生效仍待正式部署後驗證。
+- 已在測試分支準備環境正確的畫面：管理／工作台／LINE 顯示依主機判定的正式站或測試站標籤，發布與儲存提示不再固定聲稱只寫測試分支；客戶閱讀頁使用正式品牌標題。語法及文案檢查通過。
+- 尚待：核對 Vercel Production Branch=main、既有正式部署回復目標、最後版本及單次正式發布同意。所有本輪程式變更仍僅測試分支。
