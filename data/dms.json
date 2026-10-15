@@ -27,11 +27,9 @@
       "image": "assets/dm/96574bc72e463a62f1b41707.png",
       "id": "dm-61a9f849bdc25f1a",
       "requestId": "44fa11fc-dba5-429b-8abb-902978603ec3",
-      "status": "deleted",
+      "status": "draft",
       "updatedAt": "2026-10-15",
-      "lastActionBy": "ingbaker@gmail.com",
-      "previousStatus": "draft",
-      "deletedAt": "2026-10-15T07:27:21.680Z"
+      "lastActionBy": "ingbaker@gmail.com"
     },
     {
       "title": "1.5儲存修正再測試",
