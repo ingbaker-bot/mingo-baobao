@@ -1,5 +1,5 @@
 // Public read-only feed for the V1.7 review branch. Never exposes drafts or editor metadata.
-const REPO='ingbaker-bot/mingo-baobao',BRANCH='mingo-v1-review';
+const REPO='ingbaker-bot/mingo-baobao',BRANCH=process.env.VERCEL_ENV==='production'?'main':'mingo-v1-review';
 module.exports=async function handler(req,res){
   res.setHeader('Cache-Control','no-store, max-age=0');
   if(req.method!=='GET')return res.status(405).json({error:'Method not allowed'});
@@ -15,6 +15,6 @@ module.exports=async function handler(req,res){
     if(!Array.isArray(manifest.items))throw Error('Invalid manifest');
     const items=manifest.items.filter(x=>x&&x.status==='published'&&typeof x.id==='string'&&typeof x.title==='string')
       .map(x=>({id:x.id,title:x.title,category:x.category||'',summary:x.summary||'',body:x.body||'',viewpoint:x.viewpoint||'',reminder:x.reminder||'',sourceText:x.sourceText||'',source:x.source||'',image:x.image||'',updatedAt:x.updatedAt||''}));
-    return res.status(200).json({items,updatedAt:manifest.updatedAt||'',environment:'review'});
+    return res.status(200).json({items,updatedAt:manifest.updatedAt||'',environment:process.env.VERCEL_ENV==='production'?'production':'review'});
   }catch(e){return res.status(502).json({error:'公開文章讀取失敗，請稍後重試'})}
 };
