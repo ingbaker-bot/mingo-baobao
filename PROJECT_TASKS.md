@@ -127,3 +127,11 @@ Repository: ingbaker-bot/mingo-baobao
 - 下一項引導敏哥手動驗收測試文章發布→訪客頁讀取→下架；測試站已公開，發布期間測試文會對外可見。
 - 僅操作「流程測試｜不發布」這篇，發布測試時建議更名「流程測試｜請忽略」。不動原有兩篇、不代替敏哥按發布、不合併 main。
 - 驗收結果待回報，不能提前標記通過。
+
+## 2026-10-16 05:01 發布流程驗收及發布前檢查
+- 敏哥回報測試文章發布→客戶閱讀→下架正常：單人內容主要流程手機驗收通過。
+- 新增 T10（已修正並以未登入 HTTP 驗證）：根目錄／index.html 原先顯示舊 V1.0 頁；改導向 reader-v20.html。直接 data/dms.json 原先回傳含 10 筆非公開項目的管理資料；改以 Vercel 優先 redirect 導向 404 API，阻擋 /data/*、/drafts/*、/docs/*、PROJECT_TASKS.md、DEPLOY_APPROVAL.md 的網站直接存取。GitHub 檔案仍保留。
+- 部署及實測：data/dms.json、drafts/death-two-year-gifts-001.json、PROJECT_TASKS.md 均 404；/ 與 /index.html 最終導向新版閱讀頁 HTTP 200；public-dms HTTP 200 且僅兩篇已發布文章。管理 list 先前未登入驗證 401；站內權限程式未變更。
+- 分支比較：main 仍為 840cc645，測試分支沒有落後 main；尚未合併或正式部署。
+- 新增 T11（正式發布前待規劃）：管理／LINE 頁仍綁定測試網域，管理及公開 API 仍寫讀 mingo-v1-review；正式環境網域、OAuth 回呼、讀寫分支需在正式上線方案中明確處理，不能直接把合併 main 當成上線完成。
+- 未完成／暫緩：T03 手機未儲存提醒暫緩、T04 全文逐段人工比對未確認、助理流程因尚無助理暫緩。正式發布仍待獨立同意。
