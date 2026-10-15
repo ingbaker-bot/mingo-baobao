@@ -21,7 +21,15 @@ function preview(x,fromForm=false){
  if(x.source){const section=el('section');section.className='part';section.append(el('h3','資料來源'));try{const u=new URL(x.source);if(u.protocol==='https:'){const a=el('a','開啟原始來源 ↗');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';section.append(a)}else section.append(el('p','來源必須是 https 網址'))}catch{section.append(el('p','來源網址格式待確認'))}root.append(section)}
  const controls=$('previewControls');controls.append(btn('返回編輯／清單',closePreview));
  if(!fromForm&&x.id){
-  if(session.role==='admin'&&x.status!=='published')controls.append(btn('確認發布至測試庫',async()=>{closePreview();await change(x,'published',true)},'danger'));
+  if(session.role==='admin'&&x.status!=='published'){
+   const checkWrap=el('label');checkWrap.style.cssText='display:flex;align-items:flex-start;gap:10px;flex-basis:100%;font-weight:500;line-height:1.5;margin:4px 0 0';
+   const check=el('input');check.type='checkbox';check.style.cssText='width:22px;height:22px;flex:none;margin:2px 0';
+   checkWrap.append(check,el('span','我已看過完整預覽，確認圖片是要分享的正式 DM（不是手機截圖或測試圖片），內容、來源及個資皆已檢查。'));
+   const publish=btn('確認發布至測試庫',async()=>{if(!check.checked)return;closePreview();await change(x,'published',true)},'danger');
+   publish.disabled=true;check.onchange=()=>{publish.disabled=!check.checked};
+   if(!x.image){check.disabled=true;checkWrap.append(el('span','⚠ 尚未上傳 DM 圖片，請先返回編輯補上。'))}
+   controls.append(checkWrap,publish);
+  }
   if(session.role==='editor'&&x.status==='draft')controls.append(btn('送交敏哥確認',async()=>{closePreview();await change(x,'review',true)}));
   if(session.role==='admin'&&x.status==='published')controls.append(btn('下架',async()=>{closePreview();await change(x,'draft',true)},'danger'));
  }
