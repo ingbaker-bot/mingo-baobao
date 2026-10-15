@@ -23,7 +23,7 @@ Repository: ingbaker-bot/mingo-baobao
 | 順序 | ID | 工作 | 狀態／驗收條件 |
 |---|---|---|---|
 | 1 | T01 | iPhone 驗收 Q 版人物圖片、大小及位置 | ✅ 已完成：2026-10-16 敏哥回報「1、ok」 |
-| 2 | T02 | 處理 Vercel Toolbar 對閱讀影響 | 受阻：已依官方文件確認 Preview Toolbar 可關閉，嘗試 enablePreviewFeedback=false 被 Vercel 403 拒絕；本機無 CLI。需專案管理者在 Settings → General → Vercel Toolbar 將 Preview 設為 Off，Production 保持原設定；待手機重新載入驗收 |
+| 2 | T02 | 處理 Vercel Toolbar 對閱讀影響 | 設定已儲存、待新部署驗收：2026-10-16 敏哥確認已在 Vercel 儲存 Toolbar Off；本次更新觸發測試分支新部署，待 iPhone 驗證浮動工具列消失 |
 | 3 | T03 | 未儲存提醒手機驗收 | 待驗收：編輯文章後切換／清空／登出；LINE 文案修改後離頁；iOS 關閉 App 不能依賴 beforeunload |
 | 4 | T04 | LINE 建議稿避免硬截斷專業條件 | 待開發：完整段落保留，過長提示人工調整，不截斷重要條件；舊存稿不自動覆寫 |
 | 5 | T05 | 敏哥及助理完整操作驗收 | 待驗收：草稿→預覽→送審→發布→客戶閱讀→LINE 分享→下架；不為測試任意改動既有正式測試文章 |
@@ -40,3 +40,8 @@ Repository: ingbaker-bot/mingo-baobao
 - 官方依據：https://vercel.com/docs/vercel-toolbar/managing-toolbar
 - 僅要求關閉 mingo-baobao 的 Preview Toolbar，不更改 Production 或 Deployment Protection。
 - Vercel 讀取／更新均回傳專案 scope 權限不足；未成功變更設定，未宣稱已關閉。
+
+## 2026-10-16 00:31（台北）Toolbar 設定已儲存
+- 敏哥提供畫面：Pre-Production Deployments=Off、Production Deployments=Off，並回報「已儲存」。
+- 本次文件提交觸發 mingo-v1-review 新部署，讓新部署套用已儲存設定；不修改 main、文章或管理功能。
+- 完成條件：新部署成功後，iPhone 重新開啟 reader-v20.html，確認 Vercel 浮動工具列已消失。
