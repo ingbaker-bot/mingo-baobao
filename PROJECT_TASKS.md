@@ -171,3 +171,10 @@ Repository: ingbaker-bot/mingo-baobao
 - 待核對：GITHUB_REPO_TOKEN、SESSION_SECRET、ADMIN_EMAILS 三筆是否具 Production scope；僅查看名稱與環境，不讀取或索取值。
 - SESSION_SECRET 正式值需至少 32 字元且與測試分開；正式 GitHub repo token 需要目標倉庫內容讀寫權限；ADMIN_EMAILS 需符合登入帳號已驗證信箱。尚未實測，不標記已完成。
 - 正式文案準備、最後版本檢查及正式發布核准仍未完成，main 未更動。
+
+## 2026-10-16 05:44 環境及分支截圖核對
+- 三張截圖確認 PUBLIC_BASE_URL、GITHUB_OAUTH_CLIENT_ID、GITHUB_OAUTH_CLIENT_SECRET 各有獨立 Production 設定；對應 Preview/mingo-v1-review 設定仍存在，這是正確分離，不需改成 main 或刪除。
+- 截圖中的 GITHUB_REPO_TOKEN、SESSION_SECRET、ADMIN_EMAILS 顯示 Preview/mingo-v1-review；尚未看到這三筆獨立 Production 設定，不能據截圖直接斷定帳戶完全不存在，但目前未核對通過。
+- 重新讀取測試分支 api/admin.js 確認：VERCEL_ENV=production 使用 main；其他環境使用 mingo-v1-review。此程式尚未合併 main。
+- 正式部署的 Git Production Branch 必須另於 Vercel Git 設定核對 main；Environment Variables 的 Custom Preview Branch 不是正式分支設定。
+- 下一步先補／確認 Production 專用 ADMIN_EMAILS，保留 Preview，之後處理獨立 SESSION_SECRET 及 repo token。
