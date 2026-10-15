@@ -20,6 +20,7 @@ const CANONICAL='https://mingo-baobao-git-mingo-v1-review-bakers-projects-7acc65
 if(location.origin!==CANONICAL){location.replace(CANONICAL+'/line-share-v19.html');return}
 const $=id=>document.getElementById(id),el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
 let session=null,items=[],selected=null,original='',dirty=false;
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 const clean=(v,h)=>String(v||'').replace(new RegExp('^\\s*(?:📌|💡|🔎|📍|✦)?\\s*'+h+'\\s*[:：]?\\s*'),'').trim();
 const link=x=>CANONICAL+'/reader-v20.html#'+encodeURIComponent(x.id);
 const tidy=v=>String(v||'').trim().replace(/\n{3,}/g,'\n\n');
