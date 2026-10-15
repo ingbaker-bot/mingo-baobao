@@ -165,3 +165,9 @@ Repository: ingbaker-bot/mingo-baobao
 - 敏哥回報 Production 專用 GITHUB_OAUTH_CLIENT_ID 已儲存；尚未由正式登入驗證。
 - 下一步：在新建「敏哥報報－正式站」OAuth App 產生 Client Secret，直接填入 Vercel Production 專用 GITHUB_OAUTH_CLIENT_SECRET（Secret）。不修改 Preview，值不貼入對話或文件。
 - 正式環境其餘必要變數、正式文案及登入實測仍待完成；不合併 main。
+
+## 2026-10-16 05:39 正式 OAuth Secret 回報完成
+- 敏哥回報 Production 專用 GITHUB_OAUTH_CLIENT_SECRET 已儲存；本對話未接收或保存 Secret 值。
+- 待核對：GITHUB_REPO_TOKEN、SESSION_SECRET、ADMIN_EMAILS 三筆是否具 Production scope；僅查看名稱與環境，不讀取或索取值。
+- SESSION_SECRET 正式值需至少 32 字元且與測試分開；正式 GitHub repo token 需要目標倉庫內容讀寫權限；ADMIN_EMAILS 需符合登入帳號已驗證信箱。尚未實測，不標記已完成。
+- 正式文案準備、最後版本檢查及正式發布核准仍未完成，main 未更動。
