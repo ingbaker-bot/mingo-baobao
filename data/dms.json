@@ -4,6 +4,18 @@
   "updatedAt": "2026-10-15",
   "items": [
     {
+      "title": "1.5預覽測試",
+      "category": "稅務 × 傳承",
+      "summary": "測試預覽效果",
+      "body": "",
+      "reminder": "",
+      "source": "",
+      "image": "assets/dm/434c95d144cb48101bdf31c7.png",
+      "id": "dm-f41f6a5ac61f988f",
+      "status": "draft",
+      "updatedAt": "2026-10-15"
+    },
+    {
       "title": "V1.5 DM圖片上傳測試",
       "category": "稅務 × 傳承",
       "summary": "",
