@@ -183,3 +183,8 @@ Repository: ingbaker-bot/mingo-baobao
 - 敏哥依上一階段回報 Production ADMIN_EMAILS 設定完成；未讀取信箱值，尚待正式登入驗證。
 - 下一步：建立與 Preview 不同的 Production 專用 SESSION_SECRET，至少 32 字元隨機值、類型 Secret、無 Preview branch 限制。由敏哥直接於 Vercel 保存，對話及文件不保存值。
 - GITHUB_REPO_TOKEN Production scope 仍待確認／設定。main 未修改。
+
+## 2026-10-16 05:52 正式 Session Secret 回報完成
+- 敏哥回報 Production 專用 SESSION_SECRET 已儲存；未接收密值，字元長度／環境獨立性尚待實際服務驗證。
+- 下一步建立正式站專用 fine-grained PAT：owner ingbaker-bot、Only select repositories=mingo-baobao、Contents read/write；Metadata read 為預設。保存至 Vercel Production GITHUB_REPO_TOKEN（Secret），Preview 不動。
+- Token 值不寫入對話／紀錄；正式登入、倉庫寫入及 main 發布仍未執行。
