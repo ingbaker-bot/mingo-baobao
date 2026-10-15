@@ -178,3 +178,8 @@ Repository: ingbaker-bot/mingo-baobao
 - 重新讀取測試分支 api/admin.js 確認：VERCEL_ENV=production 使用 main；其他環境使用 mingo-v1-review。此程式尚未合併 main。
 - 正式部署的 Git Production Branch 必須另於 Vercel Git 設定核對 main；Environment Variables 的 Custom Preview Branch 不是正式分支設定。
 - 下一步先補／確認 Production 專用 ADMIN_EMAILS，保留 Preview，之後處理獨立 SESSION_SECRET 及 repo token。
+
+## 2026-10-16 05:47 正式管理員信箱回報完成
+- 敏哥依上一階段回報 Production ADMIN_EMAILS 設定完成；未讀取信箱值，尚待正式登入驗證。
+- 下一步：建立與 Preview 不同的 Production 專用 SESSION_SECRET，至少 32 字元隨機值、類型 Secret、無 Preview branch 限制。由敏哥直接於 Vercel 保存，對話及文件不保存值。
+- GITHUB_REPO_TOKEN Production scope 仍待確認／設定。main 未修改。
