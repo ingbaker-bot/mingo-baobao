@@ -15,8 +15,9 @@
       "image": "assets/dm/3b62f3055afe4ba10c3f1189.png",
       "id": "dm-ab0f9f2f40a90da0",
       "requestId": "c5fb45a0-4591-4d5e-a570-4a6ee043d3a2",
-      "status": "draft",
-      "updatedAt": "2026-10-16"
+      "status": "published",
+      "updatedAt": "2026-10-16",
+      "lastActionBy": "ingbaker@gmail.com"
     },
     {
       "title": "「流程測試｜請忽略",
