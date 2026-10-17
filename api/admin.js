@@ -37,6 +37,7 @@ function sanitize(input){
 function respondError(res,e){return json(res,e.status===409?409:e.status===401?401:500,{error:e.status===409?'資料版本衝突，請重新載入':e.status===401?'未授權':'操作失敗，請稍後重試'})}
 module.exports=async function handler(req,res){
  res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('Cache-Control','no-store');
+ if(req.method==='GET' && req.url.split('?')[0]==='/api/admin' && new URL(req.url,'https://example.invalid').searchParams.get('action')==='diagnostics' && process.env.VERCEL_ENV==='preview')return json(res,200,{environment:'preview',branchIsolated:BRANCH==='fix-dm-upload-progress-v1',authConfigured:configured(),missingKeys:envNames.filter(k=>!process.env[k]),callbackOrigin:origin()});
  if(!configured())return json(res,503,{error:'管理功能尚未啟用：缺少伺服器端安全設定。'});
  const url=new URL(req.url,origin());const action=url.searchParams.get('action')||'session';
  if(action==='login'&&req.method==='GET'){
