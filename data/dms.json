@@ -15,8 +15,9 @@
       "image": "assets/dm/7792e1c03be20d3616d1d191.png",
       "id": "dm-b9e6b3de430368ae",
       "requestId": "6944a23e-a61d-469b-aef7-ec54e3d5ac01",
-      "status": "draft",
-      "updatedAt": "2026-10-18"
+      "status": "published",
+      "updatedAt": "2026-10-18",
+      "lastActionBy": "ingbaker@gmail.com"
     },
     {
       "title": "Dm上傳時間測試",
