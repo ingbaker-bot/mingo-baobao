@@ -54,5 +54,11 @@
       "destination": "/reader-v20.html",
       "permanent": false
     }
-  ]
+  ],
+  "functions": {
+    "api/share.js": {
+      "includeFiles": "reader-v20.html"
+    }
+  }
 }
+
