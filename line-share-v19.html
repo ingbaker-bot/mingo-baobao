@@ -25,7 +25,7 @@ function updateAvailability(){for(const id of ['generate','copyLink','copy','sha
 
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 const clean=(v,h)=>String(v||'').replace(new RegExp('^\\s*(?:📌|💡|🔎|📍|✦)?\\s*'+h+'\\s*[:：]?\\s*'),'').trim();
-const link=x=>CANONICAL+'/reader-v20.html#'+encodeURIComponent(x.id);
+const link=x=>CANONICAL+'/api/share?id='+encodeURIComponent(x.id);
 const tidy=v=>String(v||'').trim().replace(/\n{3,}/g,'\n\n');
 function suggest(x){
  const title=tidy(x.title),summary=tidy(x.summary),body=tidy(x.body),view=clean(x.viewpoint,'敏哥觀點'),reminder=clean(x.reminder,'敏哥提醒');
