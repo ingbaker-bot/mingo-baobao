@@ -1,6 +1,7 @@
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.MingoShare=factory()})(typeof globalThis!=='undefined'?globalThis:this,function(){
  'use strict';
  const intros={
+  'dm-48bba3ddb3a0e1a0':'漲了捨不得賣，跌了又不敢買，投資決定總被心情左右嗎？從范蠡的買賣智慧，一起思考如何先訂原則，再面對市場起伏。',
   'dm-cec243a1d873dba0':'📉 股市一直漲，怕錯過；真的跌下來，卻又不敢買？為什麼市場越熱，我們越有信心；市場下跌，反而開始懷疑自己？',
   'dm-5241bc8900c75153':'好公司、好房子，就代表任何價格買進都划算嗎？從范蠡的理財智慧，一起分辨價格與價值，重新檢視投資判斷。',
   'dm-5f93af3fc481ac3c':'市場熱了才想投資，會不會少了準備的時間？從「旱則資舟，水則資車」的古代智慧，一起思考環境改變前可以做的布局。',
@@ -14,7 +15,7 @@
  const plain=v=>String(v||'').replace(/\s+/g,' ').trim();
  function intro(x){
   if(intros[x.id])return intros[x.id];
-  let s=plain(x.summary||x.body||x.title);
+  let s=plain(x.shareIntro)||'讀完「'+title(x)+'」，你最想和家人討論什麼？一起閱讀敏哥整理的專題、觀點與提醒，找出值得進一步確認的重點。';
   if(Array.from(s).length>70){const short=Array.from(s).slice(0,69).join('');const end=Math.max(short.lastIndexOf('。'),short.lastIndexOf('？'),short.lastIndexOf('！'));s=end>=39?short.slice(0,end+1):short+'…'}
   if(Array.from(s).length<40)s+=' 一起閱讀敏哥整理的完整專題、觀點與提醒，確認適用條件與相關細節，找出值得進一步討論的重點。';
   return Array.from(s).slice(0,70).join('');
@@ -22,5 +23,13 @@
  const title=x=>String(x.title||'敏哥報報').split(/\r?\n/).find(v=>v.trim())?.trim()||'敏哥報報';
  const url=(x,origin)=>new URL('/api/share?id='+encodeURIComponent(x.id),origin).href;
  const message=(x,origin)=>'【敏哥報報】'+title(x)+'\n\n'+intro(x)+'\n\n🔗 閱讀完整專題\n'+url(x,origin);
- return {intro,title,url,message};
+ function heading(x){
+  const lines=String(x.title||'敏哥報報').split(/\r?\n/).map(v=>v.trim()).filter(Boolean);
+  const series=lines.length>1&&/EP\d+/i.test(lines[1])?lines[1]:'';
+  return {title:lines[0]||'敏哥報報',series,subtitle:lines.slice(series?2:1).join(' ')};
+ }
+ const line=(x,origin)=>'https://line.me/R/share?text='+encodeURIComponent(message(x,origin));
+ const email=(x,origin)=>'mailto:?subject='+encodeURIComponent('【敏哥報報】'+title(x))+'&body='+encodeURIComponent(message(x,origin).replace(/\n/g,'\r\n'));
+ const gmail=(x,origin)=>'https://mail.google.com/mail/?view=cm&fs=1&su='+encodeURIComponent('【敏哥報報】'+title(x))+'&body='+encodeURIComponent(message(x,origin));
+ return {intro,title,url,message,heading,line,email,gmail};
 });

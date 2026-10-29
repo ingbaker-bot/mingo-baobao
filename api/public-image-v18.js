@@ -1,4 +1,4 @@
-const CONTENT_BRANCH=process.env.VERCEL_ENV==='production'?'main':'mingo-v1-review';
+const CONTENT_BRANCH=process.env.VERCEL_ENV==='production'?'main':process.env.VERCEL_GIT_COMMIT_REF==='fix/share-actions-v1'?'fix/share-actions-v1':'mingo-v1-review';
 // V1.8: live image proxy, including GitHub files larger than 1MB.
 module.exports=async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store');
