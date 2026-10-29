@@ -1,5 +1,5 @@
 // Public read-only feed for the V1.7 review branch. Never exposes drafts or editor metadata.
-const REPO='ingbaker-bot/mingo-baobao',BRANCH=process.env.VERCEL_ENV==='production'?'main':'mingo-v1-review';
+const REPO='ingbaker-bot/mingo-baobao',BRANCH=process.env.VERCEL_ENV==='production'?'main':process.env.VERCEL_GIT_COMMIT_REF==='fix/share-actions-v1'?'fix/share-actions-v1':'mingo-v1-review';
 module.exports=async function handler(req,res){
   res.setHeader('Cache-Control','no-store, max-age=0');
   if(req.method!=='GET')return res.status(405).json({error:'Method not allowed'});
