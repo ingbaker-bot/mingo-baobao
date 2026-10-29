@@ -30,5 +30,6 @@
  }
  const line=(x,origin)=>'https://line.me/R/share?text='+encodeURIComponent(message(x,origin));
  const email=(x,origin)=>'mailto:?subject='+encodeURIComponent('【敏哥報報】'+title(x))+'&body='+encodeURIComponent(message(x,origin).replace(/\n/g,'\r\n'));
- return {intro,title,url,message,heading,line,email};
+ const gmail=(x,origin)=>'https://mail.google.com/mail/?view=cm&fs=1&su='+encodeURIComponent('【敏哥報報】'+title(x))+'&body='+encodeURIComponent(message(x,origin));
+ return {intro,title,url,message,heading,line,email,gmail};
 });
