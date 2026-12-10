@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>公保年金給付率資訊圖表｜0.75%～1.3% 怎麼核定？</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EDF1F4;
+    --surface:#FFFFFF;
+    --surface-2:#F3F7F9;
+    --ink:#132433;
+    --muted:#5A6D7E;
+    --line:#D5DFE6;
+    --navy:#12365E;
+    --navy-2:#1B4F82;
+    --teal:#0B7A78;
+    --teal-soft:#E2F2F1;
+    --amber:#C47F0A;
+    --amber-soft:#FDF0D5;
+    --amber-ink:#7A4E00;
+    --rose:#B4452F;
+    --formula-bg:#10283F;
+    --formula-ink:#D9F2EF;
+    --shadow:0 10px 30px rgba(18,54,94,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0B1520;
+      --surface:#142435;
+      --surface-2:#182B40;
+      --ink:#EAF2F8;
+      --muted:#9DB2C4;
+      --line:#2A4258;
+      --navy:#7FB2E5;
+      --navy-2:#9CC4EE;
+      --teal:#3EC2BE;
+      --teal-soft:#123B3D;
+      --amber:#F0B64A;
+      --amber-soft:#3D2F10;
+      --amber-ink:#FFD98A;
+      --rose:#F0937E;
+      --formula-bg:#0A1E33;
+      --formula-ink:#CDEEEC;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0;
+    font-family:"Noto Sans TC", system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.75;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px 56px}
+  h1,h2,h3{line-height:1.35;margin:0}
+  p{margin:0}
+  strong{font-weight:900}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:linear-gradient(160deg,#0E2E52 0%,#12365E 55%,#0B5C5A 130%);
+    color:#fff;
+    margin:0 -20px;
+    padding:44px 20px 40px;
+  }
+  .hero-inner{max-width:980px;margin:0 auto}
+  .hero-tag{
+    display:inline-block;font-size:.82rem;font-weight:700;letter-spacing:.14em;
+    border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 14px;color:#CDEEEC;
+  }
+  .hero h1{
+    font-family:"Noto Serif TC", serif;font-weight:900;
+    font-size:clamp(1.9rem,5.4vw,3rem);margin:18px 0 6px;letter-spacing:.01em;
+  }
+  .hero h1 .hl{color:#FFC94D;white-space:nowrap}
+  .hero-sub{font-size:clamp(1rem,2.6vw,1.15rem);color:#DCE9F5;max-width:44em}
+  .hero-sub strong{color:#fff}
+  .rate-band{
+    margin-top:30px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);
+    border-radius:18px;padding:22px 22px 18px;
+  }
+  .rate-nums{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .rate-nums .big{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(2.4rem,7vw,3.6rem);line-height:1}
+  .rate-nums .dash{font-size:1.6rem;color:#9CC4EE;font-weight:700}
+  .rate-nums .unit{font-size:.95rem;color:#CDEEEC;font-weight:700}
+  .scale{margin-top:18px}
+  .scale-track{
+    height:14px;border-radius:999px;position:relative;
+    background:linear-gradient(90deg,#3EC2BE 0%,#3EC2BE 18%,#FFC94D 100%);
+  }
+  .scale-labels{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:.85rem;color:#DCE9F5}
+  .scale-labels span:last-child{text-align:right}
+  @media (max-width:560px){ .scale-labels{font-size:.76rem} }
+  .scale-labels b{color:#fff}
+  .hero-factors{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .factor{
+    background:#fff;color:#12365E;border-radius:12px;padding:10px 16px;
+    font-weight:700;font-size:.95rem;display:flex;align-items:center;gap:8px;
+  }
+  .factor span{font-size:.78rem;font-weight:500;color:#5A6D7E;display:block;line-height:1.3}
+  .factor .n{
+    width:26px;height:26px;border-radius:50%;background:#0B7A78;color:#fff;flex:none;
+    display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:900;
+  }
+  .hero-note{margin-top:16px;font-size:.88rem;color:#B9CFE4}
+
+  /* ---------- SECTIONS ---------- */
+  section{margin-top:52px}
+  .sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px}
+  .sec-no{
+    flex:none;width:44px;height:44px;border-radius:12px;background:var(--navy);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.25rem;
+  }
+  @media (prefers-color-scheme: dark){ .sec-no{color:#0B1520} }
+  .sec-head h2{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(1.35rem,3.6vw,1.7rem)}
+  .sec-head p{color:var(--muted);font-size:.95rem;margin-top:2px}
+
+  /* ---------- WHO CARDS ---------- */
+  .who-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:720px){ .who-grid{grid-template-columns:1fr} }
+  .who{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:24px;box-shadow:var(--shadow);
+  }
+  .who .rate-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .who .rate-line .r{font-family:"Noto Serif TC",serif;font-weight:900;font-size:2rem;line-height:1}
+  .who.fixed .r{color:var(--teal)}
+  .who.formula .r{color:var(--amber)}
+  .who .rate-line .t{font-weight:900;font-size:1.05rem}
+  .who .law{font-size:.82rem;color:var(--muted);margin-top:6px}
+  .who ul{margin:14px 0 0;padding:0;list-style:none}
+  .who li{padding:10px 0;border-top:1px dashed var(--line);font-size:.96rem}
+  .who li:first-child{border-top:none}
+  .who li b{color:var(--navy)}
+  .who .verdict{
+    margin-top:16px;border-radius:12px;padding:12px 16px;font-weight:700;font-size:.95rem;
+  }
+  .who.fixed .verdict{background:var(--teal-soft);color:var(--teal)}
+  .who.formula .verdict{background:var(--amber-soft);color:var(--amber-ink)}
+
+  /* ---------- STEPS ---------- */
+  .steps{display:flex;flex-direction:column;gap:18px}
+  .step{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:24px;box-shadow:var(--shadow);
+    display:grid;grid-template-columns:64px 1fr;gap:18px;
+  }
+  @media (max-width:560px){ .step{grid-template-columns:1fr} }
+  .step-badge{text-align:center}
+  .step-badge .circle{
+    width:56px;height:56px;margin:0 auto;border-radius:50%;
+    background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;
+    font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.5rem;
+  }
+  @media (prefers-color-scheme: dark){ .step-badge .circle{color:#0B1520} }
+  .step-badge .lbl{font-size:.75rem;font-weight:700;color:var(--muted);letter-spacing:.2em;margin-top:6px}
+  .step h3{font-size:1.12rem;font-weight:900}
+  .step h3 .en{color:var(--muted);font-weight:500;font-size:.85rem;margin-left:6px}
+  .step p.desc{color:var(--muted);font-size:.95rem;margin-top:6px}
+  .step p.desc strong{color:var(--ink)}
+  .formula{
+    margin-top:14px;background:var(--formula-bg);color:var(--formula-ink);
+    border-radius:12px;padding:14px 18px;font-size:1rem;font-weight:700;
+    font-family:"Noto Sans TC",sans-serif;overflow-wrap:anywhere;
+  }
+  .formula .fl{font-size:.75rem;letter-spacing:.18em;color:#8FB8D8;font-weight:700;display:block;margin-bottom:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{
+    background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
+    padding:5px 14px;font-size:.88rem;font-weight:700;
+  }
+  .chip b{color:var(--teal)}
+  .chip small{color:var(--muted);font-weight:500}
+
+  /* outcomes */
+  .outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  @media (max-width:720px){ .outcomes{grid-template-columns:1fr} }
+  .outcome{border-radius:14px;padding:16px;border:1px solid var(--line);background:var(--surface-2)}
+  .outcome .cond{font-weight:900;font-size:.98rem}
+  .outcome .res{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.5rem;margin:4px 0 2px}
+  .outcome p{font-size:.88rem;color:var(--muted)}
+  .outcome.floor .res{color:var(--teal)}
+  .outcome.mid .res{color:var(--navy)}
+  .outcome.cap .res{color:var(--amber)}
+  .callout{
+    margin-top:16px;border-radius:14px;padding:16px 20px;
+    background:var(--amber-soft);color:var(--amber-ink);font-size:.97rem;
+  }
+  .callout .big-eq{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.3rem;color:var(--ink)}
+  @media (prefers-color-scheme: dark){ .callout .big-eq{color:var(--ink)} }
+
+  /* ---------- CALCULATOR ---------- */
+  .calc{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);padding:26px;
+  }
+  .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  @media (max-width:760px){ .calc-grid{grid-template-columns:1fr} }
+  .field{margin-bottom:16px}
+  .field label{display:block;font-weight:700;font-size:.95rem;margin-bottom:6px}
+  .field label small{color:var(--muted);font-weight:500}
+  .field .input-row{display:flex;align-items:center;gap:8px}
+  .field input{
+    width:100%;font:inherit;font-size:1.05rem;font-weight:700;color:var(--ink);
+    background:var(--surface-2);border:1.5px solid var(--line);border-radius:10px;
+    padding:10px 14px;min-height:3rem;
+  }
+  .field input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+  .field .unit{color:var(--muted);font-weight:700;flex:none}
+  .calc-result{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .calc-result .row{
+    display:flex;justify-content:space-between;gap:12px;padding:8px 0;
+    border-bottom:1px dashed var(--line);font-size:.95rem;
+  }
+  .calc-result .row:last-of-type{border-bottom:none}
+  .calc-result .row .k{color:var(--muted)}
+  .calc-result .row .v{font-weight:900;text-align:right;font-variant-numeric:tabular-nums}
+  .final-rate{
+    margin-top:14px;background:var(--navy);border-radius:12px;color:#fff;
+    padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  }
+  .final-rate .k{font-weight:700;font-size:.95rem}
+  .final-rate .v{font-family:"Noto Serif TC",serif;font-weight:900;font-size:2rem;line-height:1.1}
+  .final-rate .monthly{width:100%;font-size:.92rem;color:#CDEEEC;border-top:1px solid rgba(255,255,255,.25);padding-top:8px}
+  .final-rate .monthly b{color:#FFC94D;font-size:1.05rem}
+  .calc-note{font-size:.85rem;color:var(--muted);margin-top:14px}
+
+  /* ---------- BURDEN ---------- */
+  .burden-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:720px){ .burden-grid{grid-template-columns:1fr} }
+  .burden{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:24px;box-shadow:var(--shadow);
+  }
+  .burden h3{font-size:1.08rem;font-weight:900}
+  .burden .part{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.9rem;line-height:1.2;margin:6px 0}
+  .burden.basic .part{color:var(--teal)}
+  .burden.extra .part{color:var(--amber)}
+  .burden p{font-size:.95rem;color:var(--muted)}
+  .burden p strong{color:var(--ink)}
+  .split-bar{display:flex;height:34px;border-radius:10px;overflow:hidden;margin-top:16px;font-size:.82rem;font-weight:700;color:#fff}
+  .split-bar .a{background:var(--teal);display:flex;align-items:center;justify-content:center;padding:0 6px;text-align:center}
+  .split-bar .b{background:#8A5A06;display:flex;align-items:center;justify-content:center;padding:0 6px;text-align:center}
+  .split-bar .c{background:#12365E;display:flex;align-items:center;justify-content:center;padding:0 6px;text-align:center}
+  .example-line{margin-top:12px;font-size:.9rem;color:var(--muted)}
+  .example-line b{color:var(--ink)}
+
+  /* ---------- NOTE & FOOTER ---------- */
+  .note-box{
+    margin-top:52px;background:var(--surface);border:1.5px dashed var(--navy);
+    border-radius:18px;padding:24px 26px;
+  }
+  .note-box h2{font-family:"Noto Serif TC",serif;font-size:1.2rem;font-weight:900;margin-bottom:8px}
+  .note-box p{font-size:.97rem}
+  .note-box .choices{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+  .note-box .choice{
+    border:1px solid var(--line);background:var(--surface-2);border-radius:12px;
+    padding:10px 18px;font-weight:900;
+  }
+  .note-box .choice.no{color:var(--rose)}
+  footer{
+    margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:.86rem;
+  }
+  footer p + p{margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="hero-tag">公教人員保險 ・ 養老年金</span>
+      <h1>公保年金給付率<br>不是自己選的，是<span class="hl">算出來的</span></h1>
+      <p class="hero-sub">養老年金的給付率落在 <strong>0.75% ～ 1.3%</strong> 之間，但<strong>不能自由勾選</strong>。它由承保機關依《公教人員保險法》的「退休年金給與上限」，用你的年資、退撫給與與保俸<strong>反推核定</strong>。</p>
+
+      <div class="rate-band" aria-label="給付率範圍 0.75% 到 1.3%">
+        <div class="rate-nums">
+          <span class="big">0.75%</span>
+          <span class="dash">——</span>
+          <span class="big">1.3%</span>
+          <span class="unit">每 1 年投保年資的年金給付率</span>
+        </div>
+        <div class="scale">
+          <div class="scale-track"></div>
+          <div class="scale-labels">
+            <span><b>0.75%</b> 保障底線 ・ 基本年金率</span>
+            <span><b>1.3%</b> 法定上限 ・ 封頂</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-factors">
+        <div class="factor"><span class="n">1</span><div>投保年資<span>決定上限百分比</span></div></div>
+        <div class="factor"><span class="n">2</span><div>每月退休給與<span>已領的退撫金額先扣除</span></div></div>
+        <div class="factor"><span class="n">3</span><div>最後在職保俸<span>與最後 10 年平均保俸</span></div></div>
+      </div>
+      <p class="hero-note">核定機關：臺灣銀行公教保險部 ｜ 法源：《公教人員保險法》第 17 條第 4 項、第 19 條</p>
+    </div>
+  </header>
+
+  <!-- 一、適用對象 -->
+  <section aria-labelledby="sec1">
+    <div class="sec-head">
+      <div class="sec-no">一</div>
+      <div>
+        <h2 id="sec1">先分身分：誰固定 0.75%？誰能算到 1.3%？</h2>
+        <p>給付率的第一個分岔，不是年資，而是你的退撫身分。</p>
+      </div>
+    </div>
+
+    <div class="who-grid">
+      <article class="who fixed">
+        <div class="rate-line"><span class="r">0.75%</span><span class="t">固定適用基本年金率</span></div>
+        <p class="law">依《公教人員保險法》第 17 條第 4 項</p>
+        <ul>
+          <li><b>依法資遣</b>的人員</li>
+          <li><b>繳費滿 15 年以上</b>離職退保的人員</li>
+          <li>支（兼）領由政府機關（構）、學校或<strong>共同提儲基金（非個人專戶）</strong>負最後財務責任的月退休（職、伍）給與者——例如現行<strong>公立學校教職員與公務人員</strong>若未來適用公保年金</li>
+        </ul>
+        <div class="verdict">直接以 0.75% 計給，不走公式，也不適用 1.3% 上限。</div>
+      </article>
+
+      <article class="who formula">
+        <div class="rate-line"><span class="r">0.75%～1.3%</span><span class="t">依公式核給</span></div>
+        <p class="law">目前主要為私校教職員</p>
+        <ul>
+          <li>退撫儲金屬於<strong>個人專戶制</strong>，政府不負最後財務責任</li>
+          <li>公保年金在這裡的功能是<strong>「補足退休所得」</strong>：先看你的退休所得離法定上限還差多少，再決定補多少</li>
+          <li>實際給付率由下方<strong>四步驟公式</strong>反推，落在 0.75% ～ 1.3% 之間</li>
+        </ul>
+        <div class="verdict">不是選 0.75% 或 1.3%，是算出來是多少，就核給多少。</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 二、四步驟 -->
+  <section aria-labelledby="sec2">
+    <div class="sec-head">
+      <div class="sec-no">二</div>
+      <div>
+        <h2 id="sec2">四步驟：給付率是這樣反推出來的</h2>
+        <p>臺灣銀行公教保險部核定時，依序走完這四步。</p>
+      </div>
+    </div>
+
+    <div class="steps">
+      <article class="step">
+        <div class="step-badge"><div class="circle">1</div><div class="lbl">STEP</div></div>
+        <div>
+          <h3>算「退休年金給與上限百分比」</h3>
+          <p class="desc">保險年資<strong>前 15 年，每滿 1 年給 2%</strong>；<strong>第 16 年起，每滿 1 年給 2.5%</strong>，累計<strong>最高 80%</strong> 封頂。年資愈長，能領的退休所得上限愈高。</p>
+          <div class="formula"><span class="fl">公式</span>（年資 15 年以下部分 × 2%）＋（超過 15 年部分 × 2.5%），上限 80%</div>
+          <div class="chips">
+            <span class="chip">年資 15 年 <small>→</small> <b>30%</b></span>
+            <span class="chip">年資 20 年 <small>→</small> <b>42.5%</b></span>
+            <span class="chip">年資 25 年 <small>→</small> <b>55%</b></span>
+            <span class="chip">年資 30 年 <small>→</small> <b>67.5%</b></span>
+            <span class="chip">年資 35 年 <small>→</small> <b>80%（封頂）</b></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-badge"><div class="circle">2</div><div class="lbl">STEP</div></div>
+        <div>
+          <h3>算「每月退休給與總上限金額」</h3>
+          <p class="desc">把<strong>最後在職保險俸（薪）額的 2 倍</strong>，乘上步驟 1 的上限百分比——這就是你每月退休所得<strong>最多可以領到的總額</strong>。</p>
+          <div class="formula"><span class="fl">公式</span>最後在職保俸 × 2 × 上限百分比</div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-badge"><div class="circle">3</div><div class="lbl">STEP</div></div>
+        <div>
+          <h3>扣掉你已經在領的「每月退休給與」</h3>
+          <p class="desc">總上限先減去你每月已領的退休金（例如<strong>私校退撫儲金月領金額</strong>），剩下的就是<strong>公保年金最多能補貼的空間</strong>。已領得愈多，公保能補的空間愈小。</p>
+          <div class="formula"><span class="fl">公式</span>可補貼空間 ＝ 總上限金額 － 每月退休給與</div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-badge"><div class="circle">4</div><div class="lbl">STEP</div></div>
+        <div>
+          <h3>反推「實際年金給付率」，再套上下限</h3>
+          <p class="desc">把可補貼空間攤回你的年資與平均保俸，得到原始比率，再依《公保法》第 19 條<strong>裁切到 0.75% ～ 1.3% 區間</strong>，就是最終核定的給付率。</p>
+          <div class="formula"><span class="fl">公式</span>原始比率 ＝ 可補貼空間 ÷（最後 10 年平均保俸 × 投保年資）</div>
+
+          <div class="outcomes">
+            <div class="outcome floor">
+              <div class="cond">算出來 ＜ 0.75%</div>
+              <div class="res">按 0.75%</div>
+              <p>保障底線：不管算出來多低，一律拉回基本年金率。</p>
+            </div>
+            <div class="outcome mid">
+              <div class="cond">算出來在 0.75% ～ 1.3%</div>
+              <div class="res">按實際比率</div>
+              <p>按公式算出的比率核給，這是最常見的核定結果。</p>
+            </div>
+            <div class="outcome cap">
+              <div class="cond">算出來 ＞ 1.3%</div>
+              <div class="res">按 1.3%</div>
+              <p>封頂限制：補貼空間再大，給付率最高就是 1.3%。</p>
+            </div>
+          </div>
+
+          <div class="callout">
+            <span class="big-eq">1.3% × 35 年 ＝ 45.5%</span><br>
+            這就是常聽到的「最高 45.5%」的由來：給付率封頂 1.3%、年資採計上限 35 年。
+            若是 <strong>112 年 7 月 1 日後初次新加保者</strong>，年資上限放寬至 <strong>40 年</strong>。
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 試算 -->
+  <section aria-labelledby="sec-calc">
+    <div class="sec-head">
+      <div class="sec-no">算</div>
+      <div>
+        <h2 id="sec-calc">自己試算一次：改數字，看給付率怎麼動</h2>
+        <p>以下方預設值為例（私校教職員、年資 30 年），試著調高「每月退休給與」，看給付率如何被往下拉。</p>
+      </div>
+    </div>
+
+    <div class="calc">
+      <div class="calc-grid">
+        <div>
+          <div class="field">
+            <label for="in-years">投保年資 <small>（年）</small></label>
+            <div class="input-row"><input type="number" id="in-years" value="30" min="1" max="45" step="1" inputmode="numeric"><span class="unit">年</span></div>
+          </div>
+          <div class="field">
+            <label for="in-last">最後在職保俸 <small>（每月，元）</small></label>
+            <div class="input-row"><input type="number" id="in-last" value="50000" min="0" step="100" inputmode="numeric"><span class="unit">元</span></div>
+          </div>
+          <div class="field">
+            <label for="in-avg">最後 10 年平均保俸 <small>（每月，元）</small></label>
+            <div class="input-row"><input type="number" id="in-avg" value="48000" min="0" step="100" inputmode="numeric"><span class="unit">元</span></div>
+          </div>
+          <div class="field">
+            <label for="in-pension">每月退休給與 <small>（已領退撫月領金額，元）</small></label>
+            <div class="input-row"><input type="number" id="in-pension" value="50000" min="0" step="100" inputmode="numeric"><span class="unit">元</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="calc-result" aria-live="polite">
+            <div class="row"><span class="k">步驟 1 ｜ 上限百分比</span><span class="v" id="out-cap">—</span></div>
+            <div class="row"><span class="k">步驟 2 ｜ 每月總上限金額</span><span class="v" id="out-total">—</span></div>
+            <div class="row"><span class="k">步驟 3 ｜ 可補貼空間</span><span class="v" id="out-space">—</span></div>
+            <div class="row"><span class="k">步驟 4 ｜ 原始比率（裁切前）</span><span class="v" id="out-raw">—</span></div>
+            <div class="final-rate">
+              <span class="k">核定給付率</span>
+              <span class="v" id="out-rate">—</span>
+              <span class="monthly" id="out-verdict">—</span>
+            </div>
+          </div>
+          <p class="calc-note">月領金額 ＝ 最後 10 年平均保俸 × 投保年資 × 核定給付率。給付率顯示至小數第 3 位，月領金額以未捨入的比率計算後四捨五入至元，用顯示值重算可能差幾元。本試算僅供理解公式，實際金額以臺灣銀行公教保險部核定為準；固定適用 0.75% 的身分（第一節）不適用此公式。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三、財務負擔 -->
+  <section aria-labelledby="sec3">
+    <div class="sec-head">
+      <div class="sec-no">三</div>
+      <div>
+        <h2 id="sec3">錢從哪裡來：為什麼要切成 0.75% 和超過的部分？</h2>
+        <p>核定的給付率入帳時會拆成兩筆，因為付錢的人不一樣。</p>
+      </div>
+    </div>
+
+    <div class="burden-grid">
+      <article class="burden basic">
+        <h3>基本年金</h3>
+        <div class="part">0.75% 的部分</div>
+        <p>由<strong>公教人員保險準備金（公保部）全額支付</strong>。這是每位領年金者都有的基本保障，不因身分而改變付錢的人。</p>
+      </article>
+      <article class="burden extra">
+        <h3>超額年金</h3>
+        <div class="part">超過 0.75% 的差額</div>
+        <p>由<strong>要保機關（如私校）與政府主管機關各負擔 50%</strong>。因為這部分是為了補足個人專戶制的退休所得，成本由學校與政府共同分攤。</p>
+      </article>
+    </div>
+
+    <div class="burden" style="margin-top:18px">
+      <h3>舉例：核定給付率 1.10% 時，錢這樣拆</h3>
+      <div class="split-bar" role="img" aria-label="給付率 1.10% 的負擔拆分：基本年金 0.75% 由公保準備金全額支付；超額 0.35% 由要保機關與政府主管機關各負擔一半">
+        <div class="a" style="width:68.2%">基本 0.75% ｜ 公保準備金全額</div>
+        <div class="b" style="width:15.9%">超額 0.175%<br>要保機關</div>
+        <div class="c" style="width:15.9%">超額 0.175%<br>政府機關</div>
+      </div>
+      <p class="example-line">1.10% ＝ <b>0.75%</b>（基本）＋ <b>0.35%</b>（超額）；超額的 0.35% 再對半拆，各 0.175%。</p>
+    </div>
+  </section>
+
+  <!-- 註記 -->
+  <div class="note-box">
+    <h2>一個常見誤會：能選的不是給付率</h2>
+    <p>若你是 <strong>103 年 5 月 31 日以前已加保</strong>且符合年金資格者，你能自主選擇的是領哪一種給付：</p>
+    <div class="choices">
+      <span class="choice">一次養老給付</span>
+      <span class="choice">養老年金</span>
+      <span class="choice no">✕ 自選 0.75% 或 1.3%</span>
+    </div>
+    <p>一旦選擇養老年金，給付率就自動依上述法定公式核定，<strong>無法自行挑選要領 0.75% 還是 1.3%</strong>。</p>
+  </div>
+
+  <footer>
+    <p>法源：《公教人員保險法》第 17 條第 4 項（基本年金率適用對象）、第 19 條（年金給付率上下限）。承保機關：臺灣銀行公教保險部。</p>
+    <p>本圖表依公開說明內容整理，個別案件的年資採計、保俸認定與核定金額，以承保機關核定為準。</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var yearsEl = document.getElementById('in-years');
+  var lastEl  = document.getElementById('in-last');
+  var avgEl   = document.getElementById('in-avg');
+  var penEl   = document.getElementById('in-pension');
+  var outCap   = document.getElementById('out-cap');
+  var outTotal = document.getElementById('out-total');
+  var outSpace = document.getElementById('out-space');
+  var outRaw   = document.getElementById('out-raw');
+  var outRate  = document.getElementById('out-rate');
+  var outVerdict = document.getElementById('out-verdict');
+
+  function num(el){ var v = parseFloat(el.value); return isNaN(v) || v < 0 ? 0 : v; }
+  function money(v){ return Math.round(v).toLocaleString('zh-TW') + ' 元'; }
+  function pct(v, d){ return (v * 100).toFixed(d) + '%'; }
+
+  function calc(){
+    var years = num(yearsEl);
+    var last  = num(lastEl);
+    var avg   = num(avgEl);
+    var pen   = num(penEl);
+
+    // Step 1: cap percentage, max 80%
+    var capPct = years <= 15 ? years * 0.02 : 15 * 0.02 + (years - 15) * 0.025;
+    if (capPct > 0.80) capPct = 0.80;
+    // Step 2: total monthly cap
+    var total = last * 2 * capPct;
+    // Step 3: subsidy space
+    var space = total - pen;
+    // Step 4: raw rate, then clamp 0.75% ~ 1.3%
+    var denom = avg * years;
+    var raw = denom > 0 ? space / denom : 0;
+    var rate = raw;
+    var verdict;
+    if (raw < 0.0075){ rate = 0.0075; verdict = '原始比率低於底線，拉回保障下限 0.75%'; }
+    else if (raw > 0.013){ rate = 0.013; verdict = '原始比率超過上限，封頂為 1.3%'; }
+    else { verdict = '原始比率落在區間內，按實際比率核給'; }
+    var monthly = denom * rate;
+
+    outCap.textContent   = pct(capPct, 1);
+    outTotal.textContent = money(total);
+    outSpace.textContent = money(space);
+    outRaw.textContent   = pct(raw, 3);
+    outRate.textContent  = pct(rate, 3);
+    outVerdict.innerHTML = verdict + ' ｜ 預估月領公保年金 <b>' + money(monthly) + '</b>';
+  }
+
+  [yearsEl, lastEl, avgEl, penEl].forEach(function(el){
+    el.addEventListener('input', calc);
+    el.addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
