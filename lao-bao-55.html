@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>勞保條例第55條資訊圖表 — 失能加重怎麼算？</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  :root{
+    --bg:#f6f7f9; --surface:#ffffff; --surface2:#eef4f3; --surface3:#fff7ed;
+    --ink:#17202a; --muted:#5b6b7a; --line:#dde3e8;
+    --teal:#0f766e; --teal-dark:#115e59; --teal-light:#ccfbf1;
+    --amber:#d97706; --amber-bg:#fef3c7; --orange:#ea580c;
+    --blue:#1d4ed8; --blue-bg:#dbeafe;
+    --red:#b91c1c; --green:#15803d;
+    --radius:20px;
+    --shadow:0 4px 24px rgba(15,40,50,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1517; --surface:#162124; --surface2:#1a2e2c; --surface3:#2a2116;
+      --ink:#eef4f2; --muted:#9db0ad; --line:#2a3a3d;
+      --teal:#2dd4bf; --teal-dark:#5eead4; --teal-light:#134e4a;
+      --amber:#fbbf24; --amber-bg:#451a03; --orange:#fb923c;
+      --blue:#93c5fd; --blue-bg:#1e3a5f;
+      --shadow:0 4px 24px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--teal)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 18px 48px}
+  /* HERO */
+  .hero{padding:28px 0 8px}
+  .hero-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;letter-spacing:.04em;padding:6px 12px;border-radius:999px;background:var(--ink);color:var(--bg)}
+  .pill.light{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
+  h1{font-family:"Noto Serif TC",serif;font-size:clamp(30px,6vw,52px);line-height:1.12;margin:0 0 10px;letter-spacing:.01em}
+  h1 em{font-style:normal;color:var(--teal);box-shadow:inset 0 -0.45em 0 var(--teal-light)}
+  .hero-sub{font-size:clamp(16px,2.6vw,19px);color:var(--muted);max-width:640px;margin:0}
+  .hero-sub strong{color:var(--ink)}
+  /* principle */
+  .principle{margin-top:22px;background:var(--ink);color:#fff;border-radius:var(--radius);padding:22px 22px 18px;position:relative;overflow:hidden}
+  @media (prefers-color-scheme: dark){.principle{background:#e6f2f0;color:#0d1517}}
+  .principle-label{font-size:13px;font-weight:900;letter-spacing:.14em;opacity:.7}
+  .principle-big{font-size:clamp(22px,4.5vw,32px);font-weight:900;line-height:1.3;margin:6px 0 4px}
+  .principle-big span{color:#fbbf24}
+  @media (prefers-color-scheme: dark){.principle-big span{color:#b45309}}
+  .principle p{margin:0;opacity:.85;font-size:15px;max-width:620px}
+  /* bar visual */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-top:18px}
+  .card h2{font-size:21px;line-height:1.3;margin:0 0 6px}
+  .card h3{font-size:17px;margin:0 0 6px}
+  .kicker{font-size:12.5px;font-weight:900;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;margin-bottom:8px}
+  .muted{color:var(--muted);font-size:14.5px}
+  .bar-wrap{margin:18px 0 8px}
+  .bar{display:flex;height:54px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .bar-old{width:36.66%;background:repeating-linear-gradient(-45deg,#cbd5e1,#cbd5e1 8px,#b8c4d1 8px,#b8c4d1 16px);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:#334155;text-align:center;line-height:1.2;padding:4px}
+  .bar-new{flex:1;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;text-align:center;line-height:1.2;padding:4px}
+  @media (prefers-color-scheme: dark){.bar-old{background:repeating-linear-gradient(-45deg,#334155,#334155 8px,#273449 8px,#273449 16px);color:#cbd5e1}}
+  .bar-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin-top:10px}
+  .bar-legend b{color:var(--ink)}
+  .scale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+  .callout{display:flex;gap:12px;background:var(--surface3);border:1px solid #fde68a;border-radius:14px;padding:14px 16px;margin-top:16px;font-size:14.5px}
+  @media (prefers-color-scheme: dark){.callout{border-color:#78350f}}
+  .callout-icon{font-size:20px;line-height:1.2;flex-shrink:0}
+  /* glossary */
+  .glossary{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .term{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 13px;font-size:13.5px}
+  .term b{color:var(--teal)}
+  /* scenario tabs */
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 0}
+  .tab-btn{border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 10px;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink)}
+  .tab-btn .num{font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--muted)}
+  .tab-btn .t{font-weight:900;font-size:15px;line-height:1.3;display:block;margin-top:2px}
+  .tab-btn.active{border-color:var(--teal);background:var(--surface2);box-shadow:inset 0 0 0 1px var(--teal)}
+  .tab-btn.active .num{color:var(--teal)}
+  .panel{display:none;margin-top:14px}
+  .panel.active{display:block}
+  .panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.panel-grid{grid-template-columns:1fr}.tabs{grid-template-columns:1fr}.tab-btn{display:flex;gap:10px;align-items:center}}
+  .formula{background:var(--bg);border:1px dashed var(--teal);border-radius:14px;padding:14px 16px;font-weight:700;font-size:15px;line-height:1.7}
+  .formula .hl{color:var(--orange);font-weight:900}
+  ul.clean{margin:8px 0;padding-left:20px}
+  ul.clean li{margin:5px 0}
+  /* case */
+  .timeline{display:flex;flex-direction:column;gap:0;margin-top:14px}
+  .t-row{display:flex;gap:14px}
+  .t-dot{flex-shrink:0;width:38px;display:flex;flex-direction:column;align-items:center}
+  .t-dot i{width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:15px}
+  .t-dot::after{content:"";width:2px;flex:1;background:var(--line);margin:4px 0}
+  .t-row:last-child .t-dot::after{display:none}
+  .t-body{padding-bottom:20px}
+  .t-body b{font-size:16px}
+  .steps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  @media(max-width:680px){.steps{grid-template-columns:1fr}}
+  .step-box{border-radius:16px;padding:18px;border:1px solid var(--line)}
+  .step-box.a{background:var(--surface2)}
+  .step-box.b{background:var(--surface3)}
+  .step-box .tag{font-size:12px;font-weight:900;letter-spacing:.1em}
+  .step-box.a .tag{color:var(--teal)} .step-box.b .tag{color:var(--amber)}
+  .big-num{font-size:30px;font-weight:900;line-height:1.15;margin:6px 0 2px}
+  .calc-line{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;word-break:break-all;line-height:1.7}
+  .step-box .calc-line{background:rgba(255,255,255,.65)}
+  @media (prefers-color-scheme: dark){.step-box .calc-line{background:rgba(0,0,0,.25)}}
+  /* progress months */
+  .months{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0}
+  .month{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:var(--amber-bg);color:var(--amber);border:1px solid #fde68a}
+  .month.full{background:var(--teal);color:#fff;border-color:var(--teal)}
+  /* calculator */
+  .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  @media(max-width:640px){.calc-grid{grid-template-columns:1fr}}
+  label.flabel{font-size:13.5px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px}
+  input[type=number]{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:17px;font-weight:700;font-family:inherit}
+  input[type=number]:focus{outline:2px solid var(--teal);border-color:transparent}
+  .result-box{margin-top:16px;border-radius:14px;background:var(--ink);color:#fff;padding:18px}
+  @media (prefers-color-scheme: dark){.result-box{background:#e6f2f0;color:#0d1517}}
+  .result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:640px){.result-grid{grid-template-columns:1fr}}
+  .result-grid .rl{font-size:12.5px;opacity:.75;font-weight:700}
+  .result-grid .rv{font-size:22px;font-weight:900;line-height:1.25}
+  .calc-hint{background:var(--amber-bg);border:1px solid var(--amber);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14px;margin-top:14px;line-height:1.6}
+  input[type=number].bad{border-color:var(--red);background:#fef2f2}
+  @media (prefers-color-scheme: dark){input[type=number].bad{background:#3f1d1d}}
+  /* salary grade table */
+  .grade-box{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:16px 18px;margin-top:14px}
+  .grade-box strong{color:var(--ink)}
+  .grades{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .grades span{font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 9px}
+  .grades span.top{border-color:var(--teal);color:var(--teal);background:var(--surface2)}
+  /* compare */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  @media(max-width:640px){.compare{grid-template-columns:1fr}}
+  .cmp{border:1px solid var(--line);border-radius:16px;padding:18px}
+  .cmp h3{margin-bottom:4px}
+  .cmp .price{font-size:24px;font-weight:900}
+  /* mnemonic */
+  .mnemonic{background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;border-radius:var(--radius);padding:24px 22px;margin-top:18px;text-align:center}
+  .mnemonic .m-big{font-size:clamp(20px,4vw,27px);font-weight:900;line-height:1.5}
+  .mnemonic p{opacity:.85;margin:8px 0 0;font-size:14.5px}
+  .faq details{border-top:1px solid var(--line);padding:4px 0}
+  .faq details:first-of-type{border-top:none}
+  .faq summary{cursor:pointer;font-weight:800;padding:10px 2px;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:44px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:22px;color:var(--teal);font-weight:900}
+  .faq details[open ] summary::after{content:"−"}
+  .faq .ans{color:var(--muted);font-size:14.5px;padding:0 2px 12px}
+  .law{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:14.5px;color:var(--muted)}
+  .law p{margin:0 0 10px}.law p:last-child{margin:0}
+  .law b{color:var(--ink)}
+  footer{margin-top:26px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.two-col{grid-template-columns:1fr}}
+  @media print{.tabs,.calc-inputs,.calc-hint,button{display:none!important} .panel{display:block!important} body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-top">
+      <span class="pill">勞工保險條例 · 第 55 條</span>
+      <span class="pill light">給第一次學勞保的你</span>
+    </div>
+    <h1>失能變得<em>更嚴重</em>了，<br>勞保到底再賠多少？</h1>
+    <p class="hero-sub">身體本來就有一部分失能，後來<strong>同一部位更嚴重</strong>、或是<strong>換了別的部位失能</strong>——第 55 條管的就是這種「加重」的情况。一句話先記住：<strong>舊的不重賠，只補變嚴重的那一段。</strong></p>
+
+    <div class="glossary" aria-label="白話名詞">
+      <span class="term"><b>被保險人</b> ＝ 勞工本人</span>
+      <span class="term"><b>保險人</b> ＝ 勞保局</span>
+      <span class="term"><b>失能等級</b> ＝ 第 1 級最嚴重</span>
+      <span class="term"><b>給付日數</b> ＝ 第 1 級 1,200 日</span>
+      <span class="term"><b>一次金</b> ＝ 一次領完</span>
+      <span class="term"><b>年金</b> ＝ 按月領</span>
+      <span class="term"><b>月投保薪資級距</b> ＝ 116 年起 30,900～45,800 元</span>
+    </div>
+  </header>
+
+  <!-- CORE PRINCIPLE -->
+  <section class="principle">
+    <div class="principle-label">★ 全條的核心原則</div>
+    <div class="principle-big">只賠「加重部分」<br>合計最高 <span>不超過第 1 等級</span></div>
+    <p>以前已經算過的失能，不會再算第二次；這次只針對「多嚴重出來的部分」發給付。而且不管怎麼加，全部加起來的天花板就是第 1 級（1,200 日）。</p>
+  </section>
+
+  <!-- BAR VISUAL -->
+  <section class="card" aria-labelledby="bar-title">
+    <div class="kicker">先看懂這張圖，就懂一半</div>
+    <h2 id="bar-title">用李小姐的例子看「差額」</h2>
+    <p class="muted">李小姐第一次中風領了第 7 級、440 日；第二次中風變成植物人，達到第 1 級、1,200 日。她這次能領的，不是 1,200 日，而是中間的差額。</p>
+    <div class="bar-wrap">
+      <div class="bar" role="img" aria-label="總共1200日，舊的440日已領過，這次只領加重的760日">
+        <div class="bar-old">舊失能 440 日<br><span style="font-weight:500;font-size:12px">已經領過了</span></div>
+        <div class="bar-new">加重部分 760 日 ← 這次領這段</div>
+      </div>
+      <div class="scale"><span>0 日</span><span id="scaleOld">440 日（第 7 級）</span><span>1,200 日（第 1 級・上限）</span></div>
+    </div>
+    <div class="bar-legend">
+      <span>🧮 算法：<b id="barFormula">1,200 − 440 ＝ 760 日</b></span>
+      <span>💡 關鍵字：<b>扣掉舊的、只補新的</b></span>
+    </div>
+    <div class="callout">
+      <span class="callout-icon" aria-hidden="true">💬</span>
+      <div><strong>小白比喻：</strong>就像手機螢幕本來裂了 30%，保險賠過了；後來裂到 100%，這次只賠多裂的 70%，不會把前面 30% 再賠一次。</div>
+    </div>
+  </section>
+
+  <!-- THREE PARAGRAPHS -->
+  <section class="card" aria-labelledby="three-title">
+    <div class="kicker">條文有三項 · 其實是三種情况</div>
+    <h2 id="three-title">點一點，分清楚你是哪一種</h2>
+    <p class="muted">三項的差別只在兩件事：<strong>以前領過了沒？</strong> 以及 <strong>這次想一次領、還是按月領？</strong></p>
+
+    <div class="tabs" role="tablist" aria-label="三種情况">
+      <button class="tab-btn active" data-tab="p1" role="tab" aria-selected="true"><span class="num">第 1 項</span><span class="t">領過了，又加重<br>→ 只領差額</span></button>
+      <button class="tab-btn" data-tab="p2" role="tab" aria-selected="false"><span class="num">第 2 項</span><span class="t">改領年金<br>→ 先領 80%</span></button>
+      <button class="tab-btn" data-tab="p3" role="tab" aria-selected="false"><span class="num">第 3 項</span><span class="t">以前沒領過<br>→ 直接合併算</span></button>
+    </div>
+
+    <div class="panel active" id="p1">
+      <div class="panel-grid">
+        <div>
+          <h3>情境：同部位加重，或不同部位新失能</h3>
+          <ul class="clean">
+            <li>原本已局部失能，<strong>已經領過</strong>失能給付</li>
+            <li>後來因傷病，同一部位<strong>更嚴重</strong>，或<strong>別的部位</strong>也失能了</li>
+            <li>勞保局只按<strong>加重部分</strong>的等級計算</li>
+          </ul>
+        </div>
+        <div>
+          <div class="formula">這次給付 ＝ <span class="hl">（加重後日數 − 原已領日數）</span><br>× 平均月投保薪資 ÷ 30</div>
+          <p class="muted" style="margin-top:10px">⚠️ 天花板：新舊合計 <strong>不得超過第 1 級 1,200 日</strong>。已經是第 1 級，就沒有差額可領。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="p2">
+      <div class="panel-grid">
+        <div>
+          <h3>情境：符合年金條件，選擇按月領</h3>
+          <ul class="clean">
+            <li>承接第 1 項：以前領過一次金，這次加重</li>
+            <li>這次不一次領，改領<strong>失能年金</strong>（按月領）</li>
+            <li>為了不重複領，勞保局先<strong>打八折</strong>發放，慢慢扣回舊錢的一部分</li>
+          </ul>
+        </div>
+        <div>
+          <div class="formula">每月先領 ＝ 年金全額 × <span class="hl">80%</span><br>扣完 <span class="hl">舊一次金的 ½</span> 後 → 恢復 100%</div>
+          <p class="muted" style="margin-top:10px">注意：扣的不是全部舊錢，只扣<strong>一半</strong>；扣法也不是叫你還錢，而是每月少領 20%，扣滿為止。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="p3">
+      <div class="panel-grid">
+        <div>
+          <h3>情境：保險期間已失能，但從沒申請過</h3>
+          <ul class="clean">
+            <li>在<strong>保險有效期間</strong>內就已經局部失能</li>
+            <li>但當時<strong>沒有請領</strong>給付（所以沒領過錢，不用扣）</li>
+            <li>後來加重了，這次第一次來申請</li>
+          </ul>
+        </div>
+        <div>
+          <div class="formula">直接按 <span class="hl">加重後的失能程度</span> 計算<br>不用扣減（因為以前一毛都沒領）</div>
+          <p class="muted" style="margin-top:10px">⚠️ 一樣有天花板：合計<strong>不得超過第 1 級</strong>給付標準。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDY -->
+  <section class="card" aria-labelledby="case-title">
+    <div class="kicker">教案實例 · 完整走一遍</div>
+    <h2 id="case-title">李小姐：二度中風，從第 7 級變第 1 級</h2>
+
+    <div class="timeline">
+      <div class="t-row"><div class="t-dot"><i>1</i></div><div class="t-body"><b>幾年前 · 第一次腦中風</b><br><span class="muted">已領取第 7 級失能給付：<span id="tlOldDays">440</span> 日、共 <span id="tlOldMoney">29 萬元</span>。平均月投保薪資 <span id="tlSalary">31,800</span> 元，勞保年資 <span id="tlYears">25</span> 年。</span></div></div>
+      <div class="t-row"><div class="t-dot"><i>2</i></div><div class="t-body"><b>去年 6 月 · 二度中風</b><br><span class="muted">一直昏迷、已成植物人，無法再從事任何工作，再次申請時失能程度已達最嚴重的第 1 級（1,200 日）。</span></div></div>
+      <div class="t-row"><div class="t-dot"><i>3</i></div><div class="t-body"><b>問題：這次可領多少？以前領的會被扣嗎？</b><br><span class="muted">答案要分兩條路看 —— 她可以選一次領，也可以選按月領，算法完全不同。</span></div></div>
+    </div>
+
+    <div class="steps">
+      <div class="step-box a">
+        <div class="tag">路線 A · 選擇一次請領</div>
+        <div class="big-num" id="caseLump">805,600 元</div>
+        <div class="muted">只領加重差額，一次領完，以前領的 <span id="caseOldMoney">29 萬</span>不用還。</div>
+        <div class="calc-line" id="caseCalcA">(1,200 − 440) × 31,800 ÷ 30<br>= 760 日 × 1,060 元/日<br>= <strong>805,600 元</strong></div>
+        <div style="font-size:14px">✔ 重點：扣的是<strong>日數</strong>（<span id="caseOldDays">440</span> 日），不是扣回 <span id="caseOldMoney2">29 萬元</span>現金。</div>
+      </div>
+      <div class="step-box b">
+        <div class="tag">路線 B · 選擇失能年金（按月領）</div>
+        <div class="big-num"><span id="caseP80">9,858</span> 元 / 月 <span style="font-size:15px;font-weight:700;color:var(--muted)">起步</span></div>
+        <div class="muted">先領全額的 80%，扣滿 <span id="caseDeductNote">14 萬 5,000 元</span>後恢復全額。</div>
+        <div class="calc-line" id="caseCalcB">年金全額：31,800 × 25 年 × 1.55%<br>= <strong>12,323 元/月</strong><br>先領 80%：12,323 × 80% = <strong>9,858 元/月</strong><br>要扣總額：290,000 ÷ 2 = <strong>145,000 元</strong><br>扣多久：145,000 ÷ 9,858 ≒ <strong>15 個月</strong></div>
+        <div class="months" id="caseMonths" aria-label="前15個月領八折，第16個月起領全額">
+          <span class="month">1</span><span class="month">2</span><span class="month">3</span><span class="month">4</span><span class="month">5</span><span class="month">6</span><span class="month">7</span><span class="month">8</span><span class="month">9</span><span class="month">10</span><span class="month">11</span><span class="month">12</span><span class="month">13</span><span class="month">14</span><span class="month">15</span><span class="month full">16+</span>
+        </div>
+        <div style="font-size:14px" id="caseMonthSummary">前 15 個月（約 <strong>1 年又 3 個月</strong>）每月 9,858 元 → 之後每月恢復全額 <strong>12,323 元</strong>。</div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:16px">
+      <span class="callout-icon" aria-hidden="true">📌</span>
+      <div><strong>附帶一件事：</strong>李小姐經診斷為<strong>終身無工作能力</strong>，勞保局應依規定，從她診斷確定<strong>實際永久失能之日</strong>起予以<strong>退保</strong>。</div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section class="card" aria-labelledby="calc-title">
+    <div class="kicker">動手試算 · 改數字馬上看結果</div>
+    <h2 id="calc-title">自己算算看（預設就是李小姐的數字）</h2>
+    <div class="grade-box">
+      <h3>先對照級距：每個月的投保薪資有天花板，也有地板</h3>
+      <p class="muted" style="margin:0">月投保薪資不是隨便填的數字，而是照「投保薪資分級表」，把月薪資總額對應到的級距金額。<strong>116 年 1 月 1 日起</strong>，一般勞工共 10 級：最低第 1 級 <strong>30,900 元</strong>、最高第 10 級 <strong>45,800 元</strong>。平均月投保薪資是把一段期間每個月的投保薪資加起來平均——每個月的數字最高就是 45,800，<strong>平均不可能超過 45,800</strong>（就像每科最高 100 分，平均不可能 101 分）。所以下面的薪資欄位填超過 45,800，會自動以 45,800 計算。注意：平均值本身不必剛好是某個級距，像 45,800 和 43,900 平均是 44,850，完全合法。</p>
+      <div class="grades" aria-label="116年起勞工保險投保薪資分級表各級月投保薪資">
+        <span>第 1 級 30,900</span><span>第 2 級 31,800</span><span>第 3 級 33,300</span><span>第 4 級 34,800</span><span>第 5 級 36,300</span><span>第 6 級 38,200</span><span>第 7 級 40,100</span><span>第 8 級 42,000</span><span>第 9 級 43,900</span><span class="top">第 10 級 45,800（最高）</span>
+      </div>
+      <p class="muted" style="margin:10px 0 0;font-size:13.5px">地板也有例外：部分工時勞工（11,100、12,540 元）、職業訓練受訓者與庇護性就業者另有較低級距；平均期間若包含 116 年以前的月份，當時的最低級距也比較低。所以平均低於 30,900 不是不可能，但要說得出原因。分級表來源：勞動部 115 年 11 月 17 日勞動保 2 字第 1150092891 號令修正發布，自 116 年 1 月 1 日施行。</p>
+    </div>
+    <div class="calc-inputs">
+      <div class="calc-grid">
+        <div><label class="flabel" for="inOldDays">前次已領給付日數（日）</label><input type="number" id="inOldDays" value="440" min="0" max="1200" inputmode="numeric"></div>
+        <div><label class="flabel" for="inNewDays">加重後給付日數（日，上限 1,200）</label><input type="number" id="inNewDays" value="1200" min="0" max="1200" inputmode="numeric"></div>
+        <div><label class="flabel" for="inSalary">平均月投保薪資（元，上限 45,800）</label><input type="number" id="inSalary" value="31800" min="0" max="45800" inputmode="numeric"></div>
+        <div><label class="flabel" for="inYears">勞保年資（年）— 年金用</label><input type="number" id="inYears" value="25" min="0" inputmode="numeric"></div>
+        <div><label class="flabel" for="inOldMoney">前次已領一次金總額（元）— 年金扣減用</label><input type="number" id="inOldMoney" value="290000" min="0" inputmode="numeric"></div>
+      </div>
+    </div>
+    <p class="calc-hint" id="calcHint" role="alert" hidden></p>
+    <div class="result-box" aria-live="polite">
+      <div class="result-grid">
+        <div><div class="rl">路線 A · 一次金（只領差額）</div><div class="rv" id="outLump">805,600 元</div><div style="font-size:13px;opacity:.8" id="outLumpNote">差額 760 日</div></div>
+        <div><div class="rl">路線 B · 年金先領 80%</div><div class="rv" id="outPension80">9,858 元/月</div><div style="font-size:13px;opacity:.8" id="outPensionFull">全額 12,323 元/月</div></div>
+        <div><div class="rl">路線 B · 扣完要多久</div><div class="rv" id="outMonths">約 15 個月</div><div style="font-size:13px;opacity:.8" id="outDeduct">共扣 145,000 元（舊錢的一半）</div></div>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:10px">年金公式：平均月投保薪資 × 年資 × 1.55%。此試算為教學示範，實際金額以勞保局核定為準。</p>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="card" aria-labelledby="cmp-title">
+    <div class="kicker">幫李小姐做選擇</div>
+    <h2 id="cmp-title">一次領 vs 按月領，差在哪？</h2>
+    <div class="compare">
+      <div class="cmp">
+        <h3>💰 一次請領</h3>
+        <div class="price" id="cmpLump">805,600 元</div>
+        <ul class="clean">
+          <li>一筆錢馬上到手，運用彈性大</li>
+          <li>算法單純：只算日數差額</li>
+          <li>領完就結束，沒有後續月付</li>
+        </ul>
+      </div>
+      <div class="cmp">
+        <h3>📅 失能年金</h3>
+        <div class="price" id="cmpPension">9,858 → 12,323 元/月</div>
+        <ul class="clean">
+          <li>活多久領多久，長壽時總額通常更高</li>
+          <li id="cmpMonthsLine">前約 15 個月先領 80%，之後全額</li>
+          <li>每月穩定現金流，適合長期照護支出</li>
+        </ul>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:12px">沒有標準答案：要看預期壽命、家庭現金需求與照護安排。考試與實務上，先把兩條路的金額都算出來再比較。</p>
+  </section>
+
+  <!-- MNEMONIC + FAQ -->
+  <section class="mnemonic">
+    <div style="font-size:12.5px;font-weight:900;letter-spacing:.16em;opacity:.8">考試記憶口訣</div>
+    <div class="m-big">只補差額 · 不超一級<br>年金八折 · 扣半恢復<br>沒領過的 · 合併計算</div>
+    <p>三句對應三項：差額原則（第1項）／ 80% 扣半（第2項）／ 未領合併（第3項）</p>
+  </section>
+
+  <section class="card faq" aria-labelledby="faq-title">
+    <div class="kicker">小白最常搞混的 5 件事</div>
+    <h2 id="faq-title">先破除這些誤會</h2>
+    <details open>
+      <summary>以前領的 29 萬，會被追回嗎？</summary>
+      <div class="ans">不會追回現金。選一次金時，扣的是「日數」——用新日數減舊日數；選年金時，是每月少領 20%，慢慢扣滿舊一次金的「一半」（14.5 萬）為止。兩種都不是叫你把錢還回去。</div>
+    </details>
+    <details>
+      <summary>為什麼年金只扣一半，不扣全部？</summary>
+      <div class="ans">條文第 2 項明定扣到「原一次金金額之半數」為止。這是立法上的折衷：避免同一段失能重複給付，但也不把勞工以前合法領的給付全部抵銷。</div>
+    </details>
+    <details>
+      <summary>不同部位失能，也適用第 55 條嗎？</summary>
+      <div class="ans">適用。第 1 項寫了兩種：同一部位「程度加重」，以及「不同部位發生失能」，都按加重／新增部分計算，合計仍不得超過第 1 級。</div>
+    </details>
+    <details>
+      <summary>第 1 項和第 3 項差在哪？只差在領過沒？</summary>
+      <div class="ans">對，核心差別就是「以前領過錢沒有」。領過 → 第 1 項，只能領差額；沒領過 → 第 3 項，直接按加重後程度計算，不必扣減。兩者都有第 1 級上限。</div>
+    </details>
+    <details>
+      <summary>平均月投保薪資，可以比 45,800 還高嗎？</summary>
+      <div class="ans">不行。月投保薪資照投保薪資分級表申報，116 年起最高就是第 10 級 45,800 元；平均月投保薪資是把每個月的投保薪資平均，每個數字都不超過 45,800，平均當然也不可能超過。所以試算器填超過 45,800，會自動以 45,800 計算。反過來，平均低於最低級距 30,900 也要有理由：平均期間包含 116 年以前的月份，或是部分工時等特殊低級距。</div>
+    </details>
+  </section>
+
+  <!-- ORIGINAL TEXT -->
+  <section class="card" aria-labelledby="law-title">
+    <div class="kicker">對照原文</div>
+    <h2 id="law-title">勞工保險條例第 55 條</h2>
+    <div class="law">
+      <p><b>第一項</b>　被保險人之身體原已局部失能，再因傷病致身體之同一部位失能程度加重或不同部位發生失能者，保險人應按其加重部分之失能程度，依失能給付標準計算發給失能給付。但合計不得超過第一等級之給付標準。</p>
+      <p><b>第二項</b>　前項被保險人符合失能年金給付條件，並請領失能年金給付者，保險人應按月發給失能年金給付金額之百分之八十，至原已局部失能程度依失能給付標準所計算之失能一次金給付金額之半數扣減完畢為止。</p>
+      <p><b>第三項</b>　前二項被保險人在保險有效期間原已局部失能，而未請領失能給付者，保險人應按其加重後之失能程度，依失能給付標準計算發給失能給付。但合計不得超過第一等級之給付標準。</p>
+    </div>
+    <div class="two-col" style="margin-top:14px">
+      <div style="font-size:14.5px"><strong>🧭 判斷流程（3 步）</strong><br>① 以前領過失能給付嗎？<br>② 這次選一次金還是年金？<br>③ 有沒有碰到第 1 級上限？<br><span class="muted">三題答完，套哪一項就清楚了。</span></div>
+      <div style="font-size:14.5px"><strong>⚠️ 提醒</strong><br><span class="muted">本頁為教學解說，數字取自課堂教案範例（李小姐案）。實際請領資格、等級與金額，仍以勞保局依失能給付標準核定為準。</span></div>
+    </div>
+  </section>
+
+  <footer>勞保條例第 55 條 · 失能加重給付 — 小白解說版<br>範例來源：課堂教案「普通事故－失能給付加重計算」（李小姐二度中風案）</footer>
+</div>
+
+<script>
+(function(){
+  // Tabs
+  var btns=document.querySelectorAll('.tab-btn');
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      btns.forEach(function(x){x.classList.remove('active');x.setAttribute('aria-selected','false')});
+      b.classList.add('active');b.setAttribute('aria-selected','true');
+      document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active')});
+      document.getElementById(b.getAttribute('data-tab')).classList.add('active');
+    });
+  });
+  // Calculator — every figure on the page follows these five inputs
+  function fmt(n){return Math.round(n).toLocaleString('zh-TW')}
+  function fmtWan(n){
+    if(n>=10000){
+      var w=Math.floor(n/10000), r=Math.round(n-w*10000);
+      if(r===0) return w+' 萬元';
+      if(r>=10000) return (w+1)+' 萬元';
+      return w+' 萬 '+fmt(r)+' 元';
+    }
+    return fmt(n)+' 元';
+  }
+  function durText(m){
+    var y=Math.floor(m/12), r=m%12;
+    if(y>0&&r>0) return y+' 年又 '+r+' 個月';
+    if(y>0) return y+' 年';
+    return r+' 個月';
+  }
+  function setText(id,txt){var el=document.getElementById(id); if(el) el.textContent=txt}
+  function setHTML(id,html){var el=document.getElementById(id); if(el) el.innerHTML=html}
+  var FIELDS=[
+    {id:'inOldDays',label:'前次已領給付日數',days:true},
+    {id:'inNewDays',label:'加重後給付日數',days:true},
+    {id:'inSalary',label:'平均月投保薪資',days:false},
+    {id:'inYears',label:'勞保年資',days:false},
+    {id:'inOldMoney',label:'前次已領一次金總額',days:false}
+  ];
+  function calc(){
+    var issues=[], flagged={}, vals={};
+    FIELDS.forEach(function(f){
+      var el=document.getElementById(f.id);
+      var raw=el.value.trim();
+      var v=parseFloat(raw), bad=false;
+      if(raw===''||isNaN(v)){issues.push('「'+f.label+'」還沒填，先以 0 計算'); v=0; bad=true}
+      else if(v<0){issues.push('「'+f.label+'」不能是負數，先以 0 計算'); v=0; bad=true}
+      else if(f.days&&v>1200){issues.push('「'+f.label+'」超過上限 1,200 日（第 1 級），先以 1,200 日計算'); v=1200; bad=true}
+      else if(f.id==='inSalary'&&v>45800){issues.push('「平均月投保薪資」超過投保薪資分級表最高級距 45,800 元，先以 45,800 元計算——每個月的月投保薪資最高就是 45,800 元，平均不可能更高'); v=45800; bad=true}
+      el.classList.toggle('bad',bad);
+      if(bad) flagged[f.id]=true;
+      vals[f.id]=v;
+    });
+    var oldDays=vals.inOldDays, newDays=vals.inNewDays;
+    var salary=vals.inSalary, years=vals.inYears, oldMoney=vals.inOldMoney;
+    if(!flagged.inNewDays){
+      if(newDays===0) issues.push('加重後給付日數是 0，等於沒有加重，差額會是 0 元；請確認是不是填錯了');
+      else if(newDays<=oldDays) issues.push('加重後日數沒有大於前次已領日數，差額是 0 元；請確認兩個日數是不是填反了');
+    }
+    if(!flagged.inSalary&&salary>0&&salary<30900) issues.push('提醒：「平均月投保薪資」低於 116 年起一般勞工最低級距 30,900 元，先照你填的數字計算；只有平均期間包含 116 年以前的月份，或屬於部分工時等特殊低級距時才會這樣，請確認情境無誤');
+    var hint=document.getElementById('calcHint');
+    if(issues.length){hint.innerHTML='⚠️ '+issues.join('<br>⚠️ '); hint.hidden=false}
+    else{hint.hidden=true; hint.innerHTML=''}
+    var diff=Math.max(newDays-oldDays,0);
+    var perDay=salary/30;
+    var lump=diff*perDay;
+    var full=salary*years*0.0155;
+    var p80=full*0.8;
+    var deduct=oldMoney/2;
+    var months=(deduct>0&&p80>0)?Math.ceil(deduct/p80):0;
+    // calculator results
+    setText('outLump',fmt(lump)+' 元');
+    setText('outLumpNote','差額 '+fmt(diff)+' 日 × '+fmt(perDay)+' 元/日');
+    setText('outPension80',fmt(p80)+' 元/月');
+    setText('outPensionFull','全額 '+fmt(full)+' 元/月');
+    setText('outMonths',deduct===0?'不需扣減':(months>0?'約 '+months+' 個月':'無法計算（年金為 0）'));
+    setText('outDeduct','共扣 '+fmt(deduct)+' 元（舊錢的一半）');
+    // bar chart
+    var barEl=document.querySelector('.bar');
+    var oldBar=document.querySelector('.bar-old'), newBar=document.querySelector('.bar-new');
+    if(oldBar&&newBar){
+      var pct=newDays>0?Math.min(oldDays/newDays*100,100):(oldDays>0?100:0);
+      oldBar.style.width=pct+'%';
+      oldBar.innerHTML='舊失能 '+fmt(oldDays)+' 日<br><span style="font-weight:500;font-size:12px">已經領過了</span>';
+      newBar.textContent='加重部分 '+fmt(diff)+' 日 ← 這次領這段';
+      if(barEl) barEl.setAttribute('aria-label','總共'+fmt(newDays)+'日，舊的'+fmt(oldDays)+'日已領過，這次只領加重的'+fmt(diff)+'日');
+    }
+    setText('barFormula',fmt(newDays)+' − '+fmt(oldDays)+' ＝ '+fmt(diff)+' 日');
+    setText('scaleOld',fmt(oldDays)+' 日'+(oldDays===440?'（第 7 級）':''));
+    // case timeline + route A
+    setText('tlOldDays',fmt(oldDays));
+    setText('tlOldMoney',fmtWan(oldMoney));
+    setText('tlSalary',fmt(salary));
+    setText('tlYears',String(years));
+    setText('caseLump',fmt(lump)+' 元');
+    setText('caseOldMoney',fmtWan(oldMoney));
+    setText('caseOldDays',fmt(oldDays));
+    setText('caseOldMoney2',fmtWan(oldMoney));
+    setHTML('caseCalcA','('+fmt(newDays)+' − '+fmt(oldDays)+') × '+fmt(salary)+' ÷ 30<br>= '+fmt(diff)+' 日 × '+fmt(perDay)+' 元/日<br>= <strong>'+fmt(lump)+' 元</strong>');
+    // route B
+    setText('caseP80',fmt(p80));
+    setText('caseDeductNote',fmtWan(deduct));
+    var calcB='年金全額：'+fmt(salary)+' × '+years+' 年 × 1.55%<br>= <strong>'+fmt(full)+' 元/月</strong><br>先領 80%：'+fmt(full)+' × 80% = <strong>'+fmt(p80)+' 元/月</strong><br>要扣總額：'+fmt(oldMoney)+' ÷ 2 = <strong>'+fmt(deduct)+' 元</strong>';
+    if(deduct>0) calcB+='<br>扣多久：'+fmt(deduct)+' ÷ '+fmt(p80)+' ≒ <strong>'+(months>0?months+' 個月':'無法計算')+'</strong>';
+    else calcB+='<br>扣多久：<strong>不需扣減</strong>';
+    setHTML('caseCalcB',calcB);
+    var mEl=document.getElementById('caseMonths');
+    if(mEl){
+      if(months>0){
+        var html='', show=months<=24?months:12, i;
+        for(i=1;i<=show;i++) html+='<span class="month">'+i+'</span>';
+        if(months>24) html+='<span class="month">…</span><span class="month">'+months+'</span>';
+        html+='<span class="month full">'+(months+1)+'+</span>';
+        mEl.innerHTML=html;
+        mEl.setAttribute('aria-label','前'+months+'個月領八折，第'+(months+1)+'個月起領全額');
+      }else if(deduct===0){
+        mEl.innerHTML='<span class="month full">全額</span>';
+        mEl.setAttribute('aria-label','不用扣減，從第一個月就領全額');
+      }else{
+        mEl.innerHTML='';
+        mEl.setAttribute('aria-label','年金金額為 0，無法計算扣減月數');
+      }
+    }
+    var sumEl=document.getElementById('caseMonthSummary');
+    if(sumEl){
+      if(deduct===0) sumEl.innerHTML='不用扣減，從第一個月起就領全額 <strong>'+fmt(full)+' 元</strong>，不用先領八折。';
+      else if(months>0) sumEl.innerHTML='前 '+months+' 個月（約 <strong>'+durText(months)+'</strong>）每月 '+fmt(p80)+' 元 → 之後每月恢復全額 <strong>'+fmt(full)+' 元</strong>。';
+      else sumEl.textContent='年金金額目前是 0 元，算不出扣減月數；請先確認投保薪資與年資有沒有填。';
+    }
+    // compare section
+    setText('cmpLump',fmt(lump)+' 元');
+    setText('cmpPension',fmt(p80)+' → '+fmt(full)+' 元/月');
+    setText('cmpMonthsLine',deduct===0?'不用扣減，從第一個月就領全額':(months>0?'前約 '+months+' 個月先領 80%，之後全額':'先領 80%，扣減月數要等年金金額算得出來'));
+  }
+  ['inOldDays','inNewDays','inSalary','inYears','inOldMoney'].forEach(function(id){
+    document.getElementById(id).addEventListener('input',calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
